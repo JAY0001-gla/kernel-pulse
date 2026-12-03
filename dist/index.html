@@ -1,0 +1,2149 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080a12"><title>Kernel Pulse — Operating system observatory</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23151b30'/%3E%3Cpath d='M6 34h14l7-19 11 34 7-15h13' stroke='%239b8cff' stroke-width='5' fill='none'/%3E%3C/svg%3E"><style>:root{color-scheme:dark;--bg:#080b13;--panel:#101522;--panel2:#131a29;--line:#253047;--text:#e1e7f6;--muted:#8c9ab3;--violet:#a99aff;--cyan:#43d9e8;--green:#75e4a7;--yellow:#f5c86d;--red:#fa8091;--orange:#ff9c65;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;background:var(--bg);color:var(--text)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 48% 5%,#17182c 0,transparent 45%),var(--bg)}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:7px;background:#171e30;padding:7px 10px;color:#d7def1;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s}button:hover,button:focus-visible{background:#232d44;border-color:#8591c0;outline:none}button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}button.primary{background:#7562dd;color:white;border-color:#a99aff;font-weight:700;box-shadow:0 0 15px #7562dd30}button.primary:hover{background:#8977ed}button.danger{border-color:#783b54;color:#ffacbc;background:#2a1b2b}button.current{background:#252640;border-color:#8f80e7;color:#e3ddff}button.tiny{font-size:11px;padding:4px 7px}button.wide{width:100%;margin-top:7px}select,input,textarea{background:#0d1321;border:1px solid #36415a;border-radius:7px;padding:8px 9px;min-width:0}select{max-width:100%}input:focus,textarea:focus{outline:1px solid var(--cyan)}textarea{width:100%;resize:vertical}small,time,.tag,.mono,.metric b,.kv dd,.token,.gantt,.core strong,.stats b{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}small{font-size:10px;color:var(--muted);letter-spacing:.04em}.muted{color:var(--muted)}.green{color:var(--green)!important}.red{color:var(--red)!important}.yellow{color:var(--yellow)!important}.top{height:74px;padding:10px 18px;display:flex;align-items:center;gap:22px;border-bottom:1px solid var(--line);background:#0d111c;position:relative;z-index:2}.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}.mark{width:44px;height:44px;border:1px solid #51477d;border-radius:11px;background:#25223e;color:var(--violet);display:grid;place-items:center;box-shadow:0 0 22px #a99aff17}.mark svg{width:36px}.brand strong{font-size:17px;letter-spacing:.11em;display:block;color:#fff}.brand strong span{color:var(--violet)}.brand small{font-size:9px;letter-spacing:.1em}.topmetrics{display:flex;align-items:center;flex:1;gap:0;justify-content:space-between;min-width:0}.metric{border-left:1px solid var(--line);padding:0 10px;min-width:0}.metric small{display:block;font-size:9px;letter-spacing:.06em}.metric b{display:block;font-size:18px;margin-top:3px;white-space:nowrap}.metric b em{font-style:normal;font-size:12px;color:var(--muted)}.metric:last-child b{font-size:13px}.transport{display:flex;gap:5px;align-items:center;flex-shrink:0}.transport button,.transport select{padding:8px 9px;font-size:12px}.nav{height:47px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;background:#101522;border-bottom:1px solid var(--line);gap:12px}.tabs{display:flex;gap:5px;overflow:auto;scrollbar-width:none}.tabs button{background:transparent;border-color:transparent;font-size:12px;padding:8px 12px}.tabs button.current{background:#252640;border-color:#514879;color:var(--violet)}.tabs button span{margin-left:4px}.navright{font-size:10px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:8px;letter-spacing:.07em}.navright button{border-radius:50%;padding:3px 8px}.dot,.legenddot{display:inline-block;flex:none;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:5px}.dot{box-shadow:0 0 8px #75e4a766}.dot.live{animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.35;box-shadow:0 0 13px #75e4a7}}.workspace{height:calc(100dvh - 151px);display:grid;grid-template-columns:205px minmax(0,1fr) 240px;gap:0;min-height:0}.sidebar,.inspector{background:#0d121e;overflow:auto;scrollbar-width:thin;scrollbar-color:#37415b transparent;min-width:0}.sidebar{border-right:1px solid var(--line);padding:13px 12px}.inspector{border-left:1px solid var(--line);padding:13px 12px}.asidehead small,.viewhead small{color:var(--violet);letter-spacing:.1em;font-size:10px}.asidehead h2{font-size:15px;margin:5px 0 4px;overflow-wrap:anywhere}.asidehead p{font-size:11px;line-height:1.5;color:var(--muted);margin:0 0 10px}.actiongroup{border-top:1px solid #232d41;margin-top:11px;padding-top:9px}.actiongroup h3,.inspector h3{font:10px Consolas,monospace;letter-spacing:.08em;color:#8494b4;margin:0 0 7px}.actiongroup .action{display:flex;align-items:center;gap:8px;justify-content:flex-start;width:100%;padding:7px 9px;margin:4px 0;text-align:left;font-size:13px;background:#151c2c}.actiongroup .action span{font-size:11px;white-space:normal}.actiongroup .major{border-color:#7869d5;background:#272440;color:#e3ddff}.actiongroup .danger{background:#281c2a;color:var(--red)}.presets select{width:100%;font-size:11px}.presets button{font-size:11px}.asidefoot{color:var(--muted);font-size:10px;margin-top:14px}main{overflow:auto;min-width:0;scrollbar-width:thin;scrollbar-color:#36415b transparent;padding:15px 16px 20px}.viewhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.viewhead h1{font-size:24px;font-weight:680;letter-spacing:-.035em;margin:3px 0}.viewhead p{margin:0;color:var(--muted);font-size:11px}.livepill,.tag{white-space:nowrap;font-size:10px;color:var(--muted);letter-spacing:.08em}.livepill{border:1px solid var(--line);background:var(--panel);padding:7px 9px;border-radius:20px}.overviewgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;grid-auto-rows:min-content}.panel{min-width:0;border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,#141a2a,#101522 68%);overflow:hidden;box-shadow:0 5px 15px #0002}.panel>header{height:37px;display:flex;justify-content:space-between;align-items:center;gap:4px;border-bottom:1px solid #232c40;padding:0 11px}.panel>header h2{font-size:12px;font-weight:680;margin:0;letter-spacing:.005em;color:#e2e8f8}.panel>header>span{display:flex;align-items:center}.panelbody{padding:10px;min-width:0}.topomap{grid-column:1;grid-row:1/3;display:flex;flex-direction:column}.topomap .panelbody{padding:0;display:flex;flex:1;flex-direction:column}.topology{position:relative;display:flex;flex:1;align-items:center;background:radial-gradient(ellipse at 52% 42%,#26244377,transparent 65%),#0d1320;min-height:0}.topology svg{width:100%;height:auto;display:block}.zone{font:10px Consolas,monospace;letter-spacing:1.6px;fill:#8292b0}.zoneLine{stroke:#263149;stroke-dasharray:4 5;fill:none}.mapnode{cursor:pointer;outline:none}.nodebox{fill:#141c2b;stroke:#49536b;stroke-width:1.1}.mapnode.hot .nodebox{stroke:var(--node);stroke-width:1.7;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--node),transparent 60%))}.mapnode.picked .nodebox,.mapnode:hover .nodebox,.mapnode:focus .nodebox{stroke:#fff;stroke-width:2}.nodetitle{font:10px Consolas,monospace;letter-spacing:.3px;fill:#d9e1f4}.nodesub{font:10px Consolas,monospace;fill:#a3b1cd}.nodesymbol{font:20px system-ui}.hotedge{stroke-dasharray:7 4;animation:flow 1s linear infinite}.topology:not(.moving) .hotedge{animation:none}@keyframes flow{to{stroke-dashoffset:-22}}.mapfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 10px;color:#a6b2c9;font-size:10px;border-top:1px solid var(--line)}.mapfoot .muted{margin-left:auto}.poweroverlay{position:absolute;inset:0;background:#080b13cc;display:grid;place-content:center;gap:14px;text-align:center;padding:20px}.poweroverlay b{font-size:21px;color:var(--violet)}.poweroverlay .bar{width:240px}.corepanel{grid-column:2;grid-row:1}.ramPanel{grid-column:2;grid-row:2}.queuePanel{grid-column:1/-1}.ganttPanel{grid-column:1}.resPanel{grid-column:2}.logPanel{grid-column:1/-1}.cores{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:7px}.corepanel .cores{grid-template-columns:repeat(2,minmax(0,1fr))}.core{padding:8px 8px 6px;background:#101827;border-color:#303d55;text-align:left;min-width:0;white-space:normal}.core.busy{border-color:color-mix(in srgb,var(--p),#222a3e 55%);background:linear-gradient(130deg,color-mix(in srgb,var(--p),transparent 90%),#111827)}.core>div:first-child,.corefoot{display:flex;justify-content:space-between;gap:4px}.core>div:first-child b{font:9px Consolas,monospace;color:var(--p)}.core strong{display:block;font-size:19px;color:var(--p);margin:4px 0}.instruction{font:10px Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#b8c4dd;margin:4px 0 7px}.bar{height:5px;border-radius:4px;background:#242e43;overflow:hidden;min-width:0}.bar b{height:100%;display:block;border-radius:4px;transition:width .22s}.corefoot{font:9px Consolas,monospace;color:var(--muted);margin-top:5px}.memorytop,.minirow{display:flex;justify-content:space-between;align-items:center;gap:6px;font:10px Consolas,monospace;color:var(--muted);margin-bottom:7px}.memorytop b{color:var(--text);font-size:12px}.minirow{margin:8px 0 0;flex-wrap:wrap}.minirow b{color:var(--text)}.ramgrid,.diskgrid{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-top:9px}.frame{padding:0;border:1px solid #29354c;border-radius:3px;background:var(--p);aspect-ratio:1.15;color:#8190ad;font:8px Consolas,monospace;min-width:0;overflow:hidden}.frame.occupied{color:#0b1020;border-color:var(--p);background:var(--p)}.frame.selected{outline:2px solid #fff;outline-offset:1px}.frame:hover{border-color:#fff;filter:brightness(1.3)}.queues{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.queue{background:#0f1625;border:1px solid #29354a;border-radius:7px;min-width:0;min-height:68px;padding:7px}.queue>div:first-child{display:flex;align-items:center;font:9px Consolas,monospace;color:#b7c4df;gap:2px;white-space:nowrap}.queue>div:first-child b{margin-left:auto;color:#fff}.tokens{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px;align-items:center;min-height:21px}.tokens>.muted{font-size:10px}.token{font-size:10px;background:color-mix(in srgb,var(--p),#141a2a 87%);border-color:color-mix(in srgb,var(--p),#29344a 55%);color:var(--p);padding:4px 5px;display:inline-flex;align-items:center;gap:4px}.token i{width:5px;height:5px;border-radius:50%;background:var(--p)}.chosen,.token.chosen{outline:1px solid var(--violet);outline-offset:-1px;background:#2a2d45!important}.gantt{display:grid;gap:5px}.ganttaxis,.ganttrow{display:grid;grid-template-columns:23px 1fr;gap:5px;align-items:center;font-size:10px;color:var(--muted)}.ganttaxis>div{display:flex;justify-content:space-between}.track{position:relative;height:19px;background:repeating-linear-gradient(90deg,#131b2b 0,#131b2b calc(12.5% - 1px),#29344b calc(12.5% - 1px),#29344b 12.5%);border:1px solid #2b354a;border-radius:4px;overflow:hidden}.track button{position:absolute;height:100%;top:0;padding:0;border:none;border-radius:2px;color:#0b1020;font-size:9px;overflow:hidden;min-width:1px}.resource-mini{display:grid;gap:5px}.resource-mini button{display:flex;align-items:center;gap:8px;text-align:left;padding:7px;background:#111827;white-space:normal}.resource-mini button>span:nth-child(2){flex:1}.resource-mini small,.resource-mini b{display:block}.resource-mini strong{font:10px Consolas,monospace}.resourceicon{font-size:18px;color:var(--violet)}.eventlist{max-height:175px;overflow:auto;display:grid;gap:2px;scrollbar-width:thin}.event{display:grid;grid-template-columns:40px 80px minmax(0,1fr);gap:6px;text-align:left;padding:5px 7px;border-color:transparent;background:#101827;font-size:11px;white-space:normal}.event time{font-size:10px;color:var(--muted)}.event b{font:10px Consolas,monospace;color:var(--violet)}.event span{overflow-wrap:anywhere}.event.error{background:#2a1a29;color:var(--red)}.sub-CPU{color:var(--green)!important}.sub-MEMORY{color:var(--cyan)!important}.sub-IO,.sub-DISK{color:var(--orange)!important}.sub-SCHEDULER{color:var(--yellow)!important}.inspectbody{margin-top:12px}.inspecthero{border:1px solid #37415a;border-radius:9px;padding:11px;background:#151d30;display:grid;gap:7px;overflow-wrap:anywhere}.inspecthero b{font-size:17px;line-height:1.15;color:var(--violet)}.inspecthero span{font-size:11px;color:#aab7ce;line-height:1.5}.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin:10px 0;font-size:11px}.kv dt,.kv dd{padding:7px 0;margin:0;border-bottom:1px solid #242d40;overflow-wrap:anywhere}.kv dt{color:var(--muted)}.kv dd{text-align:right;color:#dce3f5;font-size:11px}.hint{color:#a7b5ce;font-size:11px;line-height:1.55;margin:8px 0}.registers{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.registers div,.tlbcell{border:1px solid #354159;background:#151c2d;border-radius:6px;padding:7px;text-align:left}.registers b,.registers small{display:block}.registers b{color:var(--cyan);font:13px Consolas,monospace;margin-top:3px}.registers .changed{border-color:var(--green)}.inspectactions{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:10px}.inspectactions button{font-size:10px;padding:6px;white-space:normal}.inspectorbottom{margin-top:17px;border-top:1px solid var(--line);padding-top:12px}.inspectorbottom>button:not(.wide){display:flex;width:100%;align-items:center;gap:5px;border:none;background:transparent;padding:6px 2px;font-size:10px}.inspectorbottom time{margin-left:auto;color:var(--muted)}footer{height:30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 15px;background:#0d121e;color:var(--muted);font-size:10px}#statusline{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}footer>span:last-child{white-space:nowrap}.labgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.span2{grid-column:1/-1}.controlrow,.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}.controlrow:first-child,.filters:first-child{margin-top:0}.controlrow button,.controlrow select{font-size:11px}.tablewrap{overflow:auto;max-height:300px;scrollbar-width:thin;margin-top:6px}table{width:100%;border-collapse:collapse;text-align:left;font-size:11px;white-space:nowrap}th{position:sticky;top:0;background:#151d2d;color:var(--muted);font:10px Consolas,monospace;letter-spacing:.03em}td,th{padding:8px 7px;border-bottom:1px solid #273146}tr[data-do]{cursor:pointer}tr[data-do]:hover{background:#212b40}td .bar{margin-top:4px;min-width:35px}.decisionlist,.joblist,.filelist{display:grid;gap:5px;max-height:250px;overflow:auto}.decisionlist button,.joblist button{display:grid;gap:4px;text-align:left;white-space:normal;background:#111827}.decisionlist button b{color:var(--violet)}.decisionlist button span,.joblist button span{font-size:11px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.stats>div{background:#111827;border:1px solid #29354b;border-radius:7px;padding:9px;min-width:0}.stats small,.stats b{display:block}.stats b{font-size:21px;margin:5px 0;color:var(--text)}.spark{width:100%;height:30px;display:block}.empty{padding:13px 7px;color:var(--muted);font-size:11px}.translation,.syncdiagram{display:flex;align-items:stretch;gap:8px;justify-content:space-between}.translation>div,.syncdiagram>div{flex:1;min-width:0;background:#111827;border:1px solid #344159;border-radius:8px;padding:10px;display:grid;gap:5px}.translation b,.syncdiagram b{color:var(--cyan);font:16px Consolas,monospace;overflow-wrap:anywhere}.translation span,.syncdiagram span{font-size:10px;color:var(--muted)}.translation i,.syncdiagram i{align-self:center;color:var(--violet);font-style:normal}.tlbgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.tlbcell{display:grid;gap:4px;padding:7px;white-space:normal}.tlbcell b{font:11px Consolas,monospace}.tlbcell span{color:var(--muted);font:10px Consolas,monospace}.tlbcell.occupied{border-color:#438b96;background:#152c36}.resourcegraph,.diskplot{display:block;width:100%;max-height:330px;background:#0d1422;border-radius:8px;margin-top:9px}.resourcegraph g{cursor:pointer}.resourcegraph g:hover circle,.resourcegraph g:hover rect{stroke:white}.deadbanner{display:flex;align-items:center;justify-content:space-between;gap:7px;border:1px solid #36594d;border-radius:7px;background:#162b2b;padding:10px;color:var(--green);font-size:11px}.deadbanner.bad{border-color:#9a465c;background:#35202f;color:var(--red)}.conditionlist{display:grid;gap:6px}.conditionlist>div{display:flex;justify-content:space-between;gap:6px;padding:7px;background:#111827;border-radius:5px;font-size:11px}.conditionlist b{font:10px Consolas,monospace}.bootsteps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.bootsteps>div{background:#131b2a;border:1px solid #29354b;border-radius:6px;padding:9px 6px;display:grid;gap:7px}.bootsteps b{font:18px Consolas,monospace;color:var(--muted)}.bootsteps span{font-size:10px;line-height:1.3}.bootsteps .done{border-color:#46755c}.bootsteps .done b{color:var(--green)}.bootsteps .now{background:#1f3341;border-color:var(--cyan)}.filelist>div{display:flex;gap:5px}.filelist>div>button:first-child{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis}.filelist small{margin-left:5px}.labforms{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:10px}.field{display:grid;gap:5px;color:var(--muted);font-size:11px;flex:1;min-width:100px}.field:has(input[type=text]){min-width:190px}.refgrid{display:flex;gap:4px;overflow:auto;margin:12px 0}.refcol{display:grid;gap:4px;flex:0 0 43px;padding:5px;background:#151d2e}.refcol>b{color:var(--cyan);font:13px Consolas,monospace}.refcol span{background:#252e43;border:1px solid #39465f;border-radius:3px;padding:4px;font:12px Consolas,monospace}.refcol small{font-size:8px}.allocbars{display:grid;gap:9px}.allocbars span{font-size:11px;color:var(--muted)}.allocbars .bar{height:20px;margin-top:4px}dialog{background:#121a2a;color:var(--text);border:1px solid #586389;border-radius:14px;width:min(630px,94vw);max-height:85vh;overflow:auto;padding:0;box-shadow:0 22px 80px #000b}dialog::backdrop{background:#02040ac9;backdrop-filter:blur(4px)}.dialoghead,.dialogfoot{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line)}.dialoghead h2{margin:0;font-size:19px}.dialogbody{padding:16px 18px;display:grid;gap:10px}.dialogbody p{margin:0;color:var(--muted);line-height:1.5}.dialogfoot{border-top:1px solid var(--line);border-bottom:none;justify-content:flex-end;gap:8px}.modalerror{color:var(--red)!important}.dialogbody .field input{width:100%}.dialogbody select{width:100%}@media(min-width:1500px){.workspace{grid-template-columns:220px minmax(0,1fr) 260px}.overviewgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.corepanel .cores{grid-template-columns:repeat(4,minmax(0,1fr))}.topomap{grid-row:1/3}.ramgrid .frame{aspect-ratio:1.5}.corepanel .core strong{font-size:23px}}@media(max-width:1260px){.top{gap:10px;padding:10px}.metric{padding:0 7px}.metric:nth-child(6),.metric:nth-child(7){display:none}.workspace{grid-template-columns:180px minmax(0,1fr) 200px}.sidebar,.inspector{padding:10px 8px}main{padding:12px 10px}.ramgrid{grid-template-columns:repeat(8,minmax(0,1fr))}.frame{aspect-ratio:1.5}.overviewgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.queue>div:first-child{font-size:8px}.mapfoot{gap:5px}}@media(max-width:980px){.topmetrics .metric:nth-child(n+4){display:none}.workspace{grid-template-columns:165px minmax(0,1fr)}.inspector{display:none}.navright{display:none}.overviewgrid{grid-template-columns:1fr 1fr}.topomap{grid-column:1/-1;grid-row:auto}.corepanel,.ramPanel{grid-column:auto;grid-row:auto}.queues{grid-template-columns:repeat(3,minmax(0,1fr))}.top{height:auto;min-height:74px;flex-wrap:wrap}.transport{margin-left:auto}.workspace{height:auto;min-height:calc(100dvh - 151px)}.sidebar,main{overflow:visible}.inspector{display:block;grid-column:1/-1;border-top:1px solid var(--line)}footer>span:last-child{display:none}.nav{overflow:auto}.topmetrics{flex:1}}@media(max-width:620px){.top{gap:8px}.brand strong{font-size:14px}.brand small{display:none}.mark{width:34px;height:34px}.metric b{font-size:14px}.metric small{font-size:8px}.transport{width:100%;justify-content:space-between}.transport button,.transport select{padding:7px;font-size:11px}.workspace{display:flex;flex-direction:column}.sidebar{border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding:10px}.sidebar .asidehead{width:100%}.sidebar .actiongroup{flex:1;min-width:120px;margin:0;padding-top:6px}.sidebar .presets{width:100%}.asidefoot{display:none}.actiongroup .action{padding:6px;margin:3px 0}.overviewgrid,.labgrid{grid-template-columns:1fr}.topomap,.corepanel,.ramPanel,.queuePanel,.ganttPanel,.resPanel,.logPanel,.span2{grid-column:1;grid-row:auto}.corepanel .cores{grid-template-columns:repeat(4,minmax(0,1fr))}.core{padding:5px}.core strong{font-size:15px}.corefoot{display:none}.ramgrid{grid-template-columns:repeat(16,minmax(0,1fr))}.translation{flex-wrap:wrap}.translation>div{min-width:110px}.bootsteps{grid-template-columns:repeat(3,1fr)}.viewhead h1{font-size:20px}.livepill{font-size:9px}.nav{padding:0 7px}.tabs button{padding:7px;font-size:11px}.queues{grid-template-columns:repeat(2,1fr)}.inspector{padding:12px}.event{grid-template-columns:33px 68px 1fr}.topmetrics .metric:nth-child(n+3){display:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.topology circle:has(animateMotion){display:none}}
+/* Dense desktop observatory: every major overview panel remains in the viewport. */
+.overviewchart{margin-top:8px;display:grid;gap:2px}.overviewchart small{font-size:9px}.overviewchart .spark{height:23px}
+@media(min-width:1261px) and (min-height:790px){main:has(.overviewgrid){display:flex;flex-direction:column;overflow:hidden;padding-bottom:10px}main:has(.overviewgrid) .viewhead{flex:0 0 auto}.overviewgrid{flex:1;min-height:0;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:minmax(115px,1fr) minmax(115px,1fr) minmax(80px,auto) minmax(118px,.85fr);gap:8px}.topomap{grid-column:1/4;grid-row:1/3}.corepanel{grid-column:4/6;grid-row:1}.ramPanel{grid-column:4/6;grid-row:2}.queuePanel{grid-column:1/-1;grid-row:3}.ganttPanel{grid-column:1/3;grid-row:4}.resPanel{grid-column:3;grid-row:4}.logPanel{grid-column:4/6;grid-row:4}.overviewgrid .panel{display:flex;flex-direction:column;min-height:0}.overviewgrid .panel>header{height:33px;flex:0 0 33px}.overviewgrid .panelbody{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding:7px}.overviewgrid .topomap .panelbody{padding:0;overflow:hidden}.overviewgrid .topology svg{width:100%;height:100%;min-height:0;position:absolute;inset:0}.overviewgrid .mapfoot{flex:0 0 auto;padding:5px 8px}.overviewgrid .cores{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.overviewgrid .core{padding:6px}.overviewgrid .core strong{font-size:17px;margin:3px 0}.overviewgrid .corefoot{font-size:8px}.overviewgrid .ramgrid{grid-template-columns:repeat(16,minmax(0,1fr));margin-top:6px;gap:2px}.overviewgrid .frame{aspect-ratio:1.7;font-size:8px}.overviewgrid .queue{min-height:58px;padding:5px}.overviewgrid .tokens{margin-top:4px;gap:3px}.overviewgrid .eventlist{max-height:none;height:100%}.overviewgrid .event{grid-template-columns:30px 58px minmax(0,1fr);font-size:10px;padding:3px 4px;gap:3px}.overviewgrid .event b{font-size:9px}.overviewgrid .resource-mini button{padding:5px}.overviewgrid .resource-mini button strong{font-size:9px}.overviewgrid .resource-mini .resourceicon{font-size:13px}.overviewgrid .resource-mini small{font-size:9px}.overviewgrid .resource-mini b{font-size:11px}.overviewgrid .ganttrow{gap:3px}.overviewgrid .track{height:15px}.overviewgrid .gantt{gap:3px}.overviewgrid .tag{font-size:9px}.overviewgrid .overviewchart{margin-top:5px}.overviewgrid .overviewchart .spark{height:18px}}
+@media(min-width:1261px) and (max-height:890px){.overviewgrid .overviewchart{display:none}.overviewgrid .frame{aspect-ratio:2.05}.overviewgrid .corefoot{display:none}.overviewgrid .core .instruction{margin:2px 0 4px}.overviewgrid .core strong{font-size:14px}.overviewgrid .memorytop{margin-bottom:3px}.overviewgrid .minirow{margin-top:4px}.viewhead h1{font-size:21px}.viewhead{margin-bottom:8px}.viewhead p{display:none}}
+.inspectactivity{display:grid;gap:4px;padding:7px 0}.inspectactivity .spark{height:25px}.pipelinegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pipeline{white-space:normal;text-align:left;background:#101827;display:grid;gap:5px}.pipeline>div{display:flex;gap:4px;align-items:center}.pipeline span{background:#1b2537;border-radius:5px;padding:6px;flex:1;min-width:0}.pipeline span small,.pipeline span b{display:block}.pipeline span b{font:10px Consolas,monospace;overflow-wrap:anywhere;color:var(--cyan);margin-top:5px}.pipeline i{font-style:normal;color:var(--violet)}.frame.fresh{box-shadow:0 0 8px var(--cyan);border-color:#fff}@media(max-width:620px){.pipelinegrid{grid-template-columns:1fr}}
+</style></head><body><div id="app"></div><script>(()=>{const modules={"sim/compare.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.compareCores = exports.compareAlgorithms = void 0;
+exports.workloadOf = workloadOf;
+exports.simulateWorkload = simulateWorkload;
+const engine_1 = require("./engine");
+const workload_1 = require("./process/workload");
+const metrics_1 = require("./metrics");
+const scheduler_1 = require("./process/scheduler");
+function workloadOf(s) {
+    const ps = s.processes.filter(p => p.pcb.arrival >= 0 && p.pcb.exit !== 'alloc-failed');
+    const base = ps.length ? Math.min(...ps.map(p => p.pcb.arrival)) : 0;
+    return ps.map(p => ({ name: `P${p.pid}`, arrival: p.pcb.arrival - base, burst: p.pcb.burst, priority: p.pcb.priority, memPages: 1 }));
+}
+function simulateWorkload(s, algorithm, cores, label = '') {
+    const w = workloadOf(s), c = (0, engine_1.createInitialState)(s.clock.rng, cores, { algorithm, quantum: s.sched.quantum, ctxOverhead: s.sched.ctxOverhead, aging: s.sched.aging });
+    c.memory = { totalFrames: 4096, frames: Array(4096).fill(null), pageFaults: 0 };
+    (0, workload_1.loadWorkload)(c, { processes: w });
+    (0, engine_1.settle)(c);
+    const limit = 3000;
+    let guard = 0;
+    while (guard++ < limit && (c.arrivals.length || c.processes.some(p => p.pcb.state !== 'TERMINATED') || c.processes.length < w.length))
+        (0, engine_1.tickInPlace)(c);
+    const m = (0, metrics_1.computeMetrics)(c);
+    return { label: label || algorithm, algorithm, cores, avgWait: m.avgWaiting, avgTurn: m.avgTurnaround, avgResp: m.avgResponse, util: m.cpuUtil, throughput: m.throughput, ctx: m.ctxSwitches, makespan: c.clock.tick, finished: guard <= limit };
+}
+const compareAlgorithms = (s, cores = s.cores.length) => scheduler_1.ALGORITHMS.map(a => simulateWorkload(s, a.id, cores, a.name));
+exports.compareAlgorithms = compareAlgorithms;
+const compareCores = (s, counts = [1, 2, 4, 8]) => counts.map(n => simulateWorkload(s, s.sched.algorithm, n, `${n} core${n === 1 ? '' : 's'}`));
+exports.compareCores = compareCores;
+
+},
+"sim/engine.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.settle = exports.advance = exports.SCENARIOS = void 0;
+exports.createInitialState = createInitialState;
+exports.tickInPlace = tickInPlace;
+exports.tick = tick;
+exports.setRunning = setRunning;
+exports.setSpeed = setSpeed;
+exports.dispatchInPlace = dispatchInPlace;
+exports.dispatch = dispatch;
+exports.runScenario = runScenario;
+exports.runCustom = runCustom;
+const systemTypes_1 = require("./systemTypes");
+const kernelApi_1 = require("./kernelApi");
+require("./modules");
+const cpu_1 = require("./process/cpu");
+const scenarios_1 = require("./process/scenarios");
+const workload_1 = require("./process/workload");
+exports.SCENARIOS = [
+    { id: 'lifecycle', name: 'Single process lifecycle', description: 'One process from request to memory release.', actions: ['START_PROCESS'] },
+    { id: 'two', name: 'Two processes, two cores', description: 'Two processes run side by side on both cores.', actions: ['START_PROCESS', 'START_PROCESS'] },
+    ...scenarios_1.PRESETS,
+];
+function createInitialState(seed = 42, coreCount = 2, o = {}) {
+    const s = {
+        ext: (0, systemTypes_1.newExtra)(),
+        clock: { tick: 0, running: false, speed: 1, rng: seed >>> 0 },
+        processes: [], cores: Array.from({ length: coreCount }, (_, id) => (0, cpu_1.newCore)(id)),
+        memory: { totalFrames: 64, frames: Array(64).fill(null), pageFaults: 0 },
+        resources: [{ id: 'R1', name: 'Disk', heldBy: null, waiting: [] }, { id: 'R2', name: 'Printer', heldBy: null, waiting: [] }],
+        events: [], pending: [], nextPid: 100, nextEventId: 1, booted: true,
+        sched: { algorithm: o.algorithm ?? 'RR', quantum: o.quantum ?? 4, ctxOverhead: o.ctxOverhead ?? 0, aging: o.aging ?? 0, ready: [], seq: 0, decisions: [], switches: [], unitBusy: 0, nextSwitchId: 1 },
+        gantt: [], history: [], arrivals: [], script: [],
+    };
+    (0, kernelApi_1.emit)(s, 'KERNEL', 'BOOT', 'Kernel booted (virtual clock t=0)');
+    (0, kernelApi_1.emit)(s, 'MEMORY', 'BOOT', `Physical memory initialised: ${s.memory.totalFrames} frames`);
+    (0, kernelApi_1.emit)(s, 'SCHEDULER', 'BOOT', `Scheduler online with ${s.cores.length} cores (${s.sched.algorithm}, quantum ${s.sched.quantum})`);
+    return s;
+}
+/** Mutating tick. Used internally and by isolated comparison runs. One tick = one documented unit of simulation (see SIMULATION_MODEL.md). */
+function tickInPlace(s) {
+    s.clock.tick++;
+    if (s.ext.power !== 'ON') {
+        (0, kernelApi_1.listModules)().find(m => m.id === 'kernel')?.onTick?.(s);
+        return s;
+    }
+    for (const m of (0, kernelApi_1.listModules)())
+        if (m.status === 'implemented')
+            m.onTick?.(s);
+    return s;
+}
+/** Advance exactly one tick, unconditionally. Modules run in tickOrder. */
+function tick(prev) { return tickInPlace(structuredClone(prev)); }
+/** Timer entry point: only advances while the clock is running. */
+const advance = (s) => (s.clock.running ? tick(s) : s);
+exports.advance = advance;
+function setRunning(prev, running) {
+    if (prev.clock.running === running)
+        return prev;
+    const s = structuredClone(prev);
+    s.clock.running = running;
+    (0, kernelApi_1.emit)(s, 'KERNEL', 'CLOCK', running ? 'Simulation resumed' : 'Simulation paused');
+    return s;
+}
+function setSpeed(prev, speed) {
+    return { ...prev, clock: { ...prev.clock, speed } };
+}
+const settle = (s) => { if (s.ext.power !== 'ON')
+    return; for (const m of (0, kernelApi_1.listModules)())
+    if (m.status === 'implemented')
+        m.onSettle?.(s); };
+exports.settle = settle;
+function dispatchInPlace(s, action, params) {
+    if (s.ext.power !== 'ON' && action !== 'BOOT' && action !== 'SHUTDOWN') {
+        (0, kernelApi_1.emit)(s, 'KERNEL', 'REJECTED', 'Power on the virtual computer first', { level: 'warn' });
+        return s;
+    }
+    const m = (0, kernelApi_1.moduleFor)(action);
+    if (m && m.status === 'implemented' && m.onAction) {
+        try {
+            m.onAction(s, action, params);
+            (0, exports.settle)(s);
+        }
+        catch (e) {
+            (0, kernelApi_1.emit)(s, 'KERNEL', 'REJECTED', `${action} failed: ${e.message}`, { level: 'error' });
+        }
+    }
+    else
+        (0, kernelApi_1.emit)(s, m?.subsystem ?? 'KERNEL', 'NOT_IMPLEMENTED', `${action} is planned, not implemented (owner: ${m?.owner ?? 'unassigned'})`, { level: 'warn' });
+    return s;
+}
+function dispatch(prev, action, params) {
+    return dispatchInPlace(structuredClone(prev), action, params);
+}
+/** Replace the workload of a fresh system with a scenario preset (arrivals, scripted steps and scheduler configuration). */
+function runScenario(sc, seed = 42, cores = 2, o = {}) {
+    const s = createInitialState(seed, sc.setup?.cores ?? cores, o);
+    if (sc.setup) {
+        (0, workload_1.loadWorkload)(s, sc.setup);
+        (0, exports.settle)(s);
+    }
+    for (const a of sc.actions)
+        dispatchInPlace(s, a);
+    return setRunning(s, true);
+}
+/** Custom workload (scenario J): same path as presets. */
+function runCustom(processes, seed, cores, o) {
+    return runScenario({ id: 'custom', name: 'Custom workload', description: '', actions: [], setup: { processes, cores, ...o } }, seed, cores, o);
+}
+
+},
+"sim/kernelApi.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.VALID_TRANSITIONS = exports.findProc = exports.isImplemented = exports.moduleFor = exports.listModules = exports.registerModule = void 0;
+exports.rand = rand;
+exports.emit = emit;
+exports.setProcState = setProcState;
+const MODULES = new Map();
+/** Registering an id that already exists replaces it (e.g. Claude 2 replaces the planned 'scheduler'). */
+const registerModule = (m) => { MODULES.set(m.id, m); };
+exports.registerModule = registerModule;
+const listModules = () => [...MODULES.values()].sort((a, b) => a.tickOrder - b.tickOrder);
+exports.listModules = listModules;
+const moduleFor = (a) => (0, exports.listModules)().find(m => m.handles.includes(a));
+exports.moduleFor = moduleFor;
+const isImplemented = (a) => (0, exports.moduleFor)(a)?.status === 'implemented';
+exports.isImplemented = isImplemented;
+// Deterministic PRNG (mulberry32); state lives in clock.rng so runs are reproducible.
+function rand(s) {
+    let t = (s.clock.rng = (s.clock.rng + 0x6d2b79f5) >>> 0);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+function emit(s, subsystem, kind, message, o = {}) {
+    s.events.push({ id: s.nextEventId++, tick: s.clock.tick, subsystem, kind, message, level: o.level ?? 'info', pid: o.pid, data: o.data });
+    if (s.events.length > 400)
+        s.events.shift();
+}
+const findProc = (s, pid) => s.processes.find(p => p.pid === pid);
+exports.findProc = findProc;
+exports.VALID_TRANSITIONS = {
+    NEW: ['READY', 'TERMINATED'], READY: ['RUNNING', 'WAITING', 'TERMINATED'],
+    RUNNING: ['READY', 'WAITING', 'TERMINATED'], WAITING: ['READY', 'TERMINATED'], TERMINATED: [],
+};
+/** The only sanctioned way to change a process state. Throws on illegal transitions and emits a STATE event. */
+function setProcState(s, p, next, subsystem, message, extra = {}) {
+    const from = p.pcb.state;
+    if (!exports.VALID_TRANSITIONS[from].includes(next))
+        throw new Error(`Illegal transition ${from} -> ${next} for PID ${p.pid}`);
+    p.pcb.state = next;
+    emit(s, subsystem, 'STATE', message, { pid: p.pid, data: { from, to: next, ...extra } });
+}
+
+},
+"sim/labs.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.replacement = replacement;
+exports.allocation = allocation;
+exports.banker = banker;
+exports.diskSchedule = diskSchedule;
+function replacement(refs, size, policy) {
+    const frames = Array(size).fill(null), last = Array(size).fill(-1), loaded = Array(size).fill(-1), bits = Array(size).fill(false);
+    let hand = 0, faults = 0;
+    const steps = refs.map((page, i) => { let at = frames.indexOf(page); const hit = at >= 0; let victim = null; if (!hit) {
+        faults++;
+        at = frames.indexOf(null);
+        if (at < 0) {
+            if (policy === 'CLOCK') {
+                while (bits[hand]) {
+                    bits[hand] = false;
+                    hand = (hand + 1) % size;
+                }
+                at = hand;
+                hand = (hand + 1) % size;
+            }
+            else if (policy === 'OPT') {
+                let far = -1;
+                for (let j = 0; j < size; j++) {
+                    const next = refs.indexOf(frames[j], i + 1), d = next < 0 ? Infinity : next;
+                    if (d > far) {
+                        far = d;
+                        at = j;
+                    }
+                }
+            }
+            else {
+                const arr = policy === 'FIFO' ? loaded : last;
+                at = arr.indexOf(Math.min(...arr));
+            }
+            victim = frames[at];
+        }
+        frames[at] = page;
+        loaded[at] = i;
+    } last[at] = i; bits[at] = true; return { page, hit, victim, at, frames: [...frames] }; });
+    return { steps, faults, hits: refs.length - faults };
+}
+function allocation(blocks, requests, policy) { const free = [...blocks]; let cursor = 0; const steps = requests.map(n => { let options = free.map((v, i) => ({ v, i })).filter(x => x.v >= n); if (policy === 'BEST')
+    options.sort((a, b) => a.v - b.v || a.i - b.i); if (policy === 'WORST')
+    options.sort((a, b) => b.v - a.v || a.i - b.i); if (policy === 'NEXT')
+    options.sort((a, b) => (a.i - cursor + free.length) % free.length - (b.i - cursor + free.length) % free.length); const at = options[0]?.i ?? -1; if (at >= 0) {
+    free[at] -= n;
+    cursor = at;
+} return { n, at, free: [...free] }; }); return { steps, free }; }
+function banker(available, alloc, max) { if (alloc.length !== max.length || available.some(v => !Number.isInteger(v) || v < 0) || alloc.some((r, i) => r.length !== available.length || max[i].length !== r.length || r.some((v, j) => !Number.isInteger(v) || v < 0 || !Number.isInteger(max[i][j]) || max[i][j] < v)))
+    throw Error('Invalid allocation or maximum matrix'); const need = max.map((r, i) => r.map((v, j) => v - alloc[i][j])); const work = [...available], sequence = [], steps = []; let change = true; while (change) {
+    change = false;
+    for (let i = 0; i < need.length; i++)
+        if (!sequence.includes(i) && need[i].every((v, j) => v <= work[j])) {
+            sequence.push(i);
+            alloc[i].forEach((v, j) => work[j] += v);
+            steps.push({ pid: i, work: [...work] });
+            change = true;
+        }
+} return { need, sequence, steps, safe: sequence.length === need.length }; }
+function diskSchedule(requests, head, policy) { const r = [...requests]; let order = []; if (policy === 'FCFS')
+    order = r;
+else if (policy === 'SSTF') {
+    let h = head;
+    while (r.length) {
+        r.sort((a, b) => Math.abs(a - h) - Math.abs(b - h) || a - b);
+        h = r.shift();
+        order.push(h);
+    }
+}
+else {
+    const above = r.filter(x => x >= head).sort((a, b) => a - b), below = r.filter(x => x < head).sort((a, b) => a - b);
+    order = policy === 'SCAN' ? [...above, ...(below.length ? [199, ...below.reverse()] : [])] : [...above, ...(below.length ? [199, 0, ...below] : [])];
+} let distance = 0, h = head; for (const n of order) {
+    distance += Math.abs(n - h);
+    h = n;
+} return { order, distance }; }
+
+},
+"sim/metrics.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.computeMetrics = computeMetrics;
+const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
+function computeMetrics(s) {
+    const now = s.clock.tick;
+    const procs = s.processes.filter(p => p.pcb.arrival >= 0).map(p => {
+        const b = p.pcb, end = b.completedAt >= 0 ? b.completedAt : now;
+        return { pid: p.pid, name: p.name, state: b.state, exit: b.exit, arrival: b.arrival, burst: b.burst, cpu: b.cpuTime, completion: b.completedAt, turnaround: end - b.arrival,
+            waiting: b.waitTime, response: b.firstRun >= 0 ? b.firstRun - b.arrival : -1, blocked: b.blockedTime, suspended: b.suspendedTime, overhead: b.ctxTime, switchIns: b.switchIns, preemptions: b.preemptions };
+    });
+    const done = procs.filter(p => p.exit === 'completed');
+    const perCore = s.cores.map(c => { const tot = c.busyTicks + c.idleTicks + c.ctxTicks; return { id: c.id, util: tot ? (c.busyTicks + c.ctxTicks) / tot : 0, useful: tot ? c.busyTicks / tot : 0, idle: c.idleTicks, overhead: c.ctxTicks, switches: c.ctxCount }; });
+    const tot = s.cores.reduce((a, c) => a + c.busyTicks + c.idleTicks + c.ctxTicks, 0), busy = s.cores.reduce((a, c) => a + c.busyTicks, 0), ctx = s.cores.reduce((a, c) => a + c.ctxTicks, 0);
+    return {
+        window: now, procs, completed: done.length, avgWaiting: avg(done.map(p => p.waiting)), avgTurnaround: avg(done.map(p => p.turnaround)), avgResponse: avg(done.filter(p => p.response >= 0).map(p => p.response)),
+        cpuUtil: tot ? (busy + ctx) / tot : 0, usefulUtil: tot ? busy / tot : 0, throughput: now ? done.length / now : 0,
+        ctxSwitches: s.cores.reduce((a, c) => a + c.ctxCount, 0), idleTicks: s.cores.reduce((a, c) => a + c.idleTicks, 0), overheadTicks: ctx, readyLen: s.sched.ready.length, perCore,
+    };
+}
+
+},
+"sim/modules/base.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const kernelApi_1 = require("../kernelApi");
+const lifecycle_1 = require("./lifecycle");
+const planned_1 = require("./planned");
+// Placeholders first, then real modules replace them by id. This file MUST be imported before any module file
+// (ES imports are hoisted, so registration order is controlled by import order in index.ts).
+planned_1.plannedModules.forEach(kernelApi_1.registerModule);
+(0, kernelApi_1.registerModule)(lifecycle_1.lifecycleModule);
+
+},
+"sim/modules/index.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+// Import order = registration order. base.ts registers the planned placeholders + lifecycle first; later files replace placeholders by id.
+require("./base");
+require("./process"); // Claude 2: process manager (replaces the planned 'process' placeholder)
+require("./scheduler"); // Claude 2: CPU scheduler (replaces the planned 'scheduler' placeholder)
+// Claude 3/4: add `import './yourModule'` below; that file calls registerModule(...) with status 'implemented'.
+require("./system");
+
+},
+"sim/modules/lifecycle.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.lifecycleModule = void 0;
+const kernelApi_1 = require("../kernelApi");
+const processApi_1 = require("../process/processApi");
+function startProcess(s, custom) {
+    // Same PRNG call order as Claude 1 (priority, burst, pages) so seeded runs keep their values.
+    const rnd = { priority: 1 + Math.floor((0, kernelApi_1.rand)(s) * 5), burst: 8 + Math.floor((0, kernelApi_1.rand)(s) * 10), memPages: 2 + Math.floor((0, kernelApi_1.rand)(s) * 4) };
+    const spec = { ...rnd, ...(custom?.spec ?? {}) };
+    const err = (0, processApi_1.validateSpec)(spec);
+    if (err) {
+        (0, processApi_1.reject)(s, err);
+        return;
+    }
+    const p = (0, processApi_1.createProcess)(s, spec);
+    const t = s.clock.tick;
+    s.pending.push({ at: t + 1, pid: p.pid, stage: 'PCB' }, { at: t + 2, pid: p.pid, stage: 'MEM' }, { at: t + 3, pid: p.pid, stage: 'READY' });
+}
+function runPending(s) {
+    const due = s.pending.filter(x => x.at <= s.clock.tick);
+    s.pending = s.pending.filter(x => x.at > s.clock.tick);
+    for (const step of due) {
+        const p = (0, kernelApi_1.findProc)(s, step.pid);
+        if (!p || p.pcb.state === 'TERMINATED')
+            continue;
+        if (step.stage === 'PCB')
+            (0, processApi_1.stagePcb)(s, p);
+        else if (step.stage === 'MEM')
+            (0, processApi_1.stageMem)(s, p);
+        else if (step.stage === 'READY')
+            (0, processApi_1.stageReady)(s, p);
+    }
+}
+exports.lifecycleModule = {
+    id: 'lifecycle', owner: 'Claude 1 (slimmed by Claude 2)', subsystem: 'KERNEL', status: 'implemented', tickOrder: 30,
+    handles: ['START_PROCESS', 'CREATE_PROCESS'],
+    onAction: (s, _a, p) => startProcess(s, p),
+    onTick: runPending,
+};
+
+},
+"sim/modules/planned.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.plannedModules = void 0;
+exports.plannedModules = [
+    { id: 'process', owner: 'Claude 2', subsystem: 'KERNEL', status: 'planned', tickOrder: 20, handles: ['TERMINATE_PROCESS'] },
+    { id: 'scheduler', owner: 'Claude 2', subsystem: 'SCHEDULER', status: 'planned', tickOrder: 40, handles: ['RUN_MULTIPLE', 'HEAVY_CPU', 'CONTEXT_SWITCH'] },
+    { id: 'memory', owner: 'Claude 3', subsystem: 'MEMORY', status: 'planned', tickOrder: 50, handles: ['MEMORY_PRESSURE', 'PAGE_FAULT'] },
+    { id: 'resource', owner: 'Claude 3', subsystem: 'KERNEL', status: 'planned', tickOrder: 60, handles: ['CREATE_DEADLOCK'] },
+    { id: 'io', owner: 'Claude 4', subsystem: 'IO', status: 'planned', tickOrder: 15, handles: ['IO_REQUEST', 'HARDWARE_INTERRUPT'] },
+    { id: 'kernel', owner: 'Claude 4', subsystem: 'KERNEL', status: 'planned', tickOrder: 10, handles: ['SYSTEM_CALL', 'SHUTDOWN'] },
+];
+
+},
+"sim/modules/process.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+// 'process' module: process manager. Owner: Claude 2. Executes each tick's CPU unit, then admits due arrivals/wake-ups.
+const kernelApi_1 = require("../kernelApi");
+const cpu_1 = require("../process/cpu");
+const processApi_1 = require("../process/processApi");
+const workload_1 = require("../process/workload");
+const complete = (s, p, c) => (0, processApi_1.finishProcess)(s, p, 'completed', `PID ${p.pid} RUNNING -> TERMINATED (burst complete)`, c);
+(0, kernelApi_1.registerModule)({
+    id: 'process', owner: 'Claude 2', subsystem: 'KERNEL', status: 'implemented', tickOrder: 20,
+    handles: ['TERMINATE_PROCESS', 'SUSPEND_PROCESS', 'RESUME_PROCESS', 'BLOCK_PROCESS', 'UNBLOCK_PROCESS', 'FORK_PROCESS', 'SET_PRIORITY'],
+    onAction: (s, a, p) => {
+        switch (a) {
+            case 'TERMINATE_PROCESS':
+                (0, processApi_1.terminateProcess)(s, p?.pid);
+                break;
+            case 'SUSPEND_PROCESS':
+                (0, processApi_1.suspendProcess)(s, p?.pid);
+                break;
+            case 'RESUME_PROCESS':
+                (0, processApi_1.resumeProcess)(s, p?.pid);
+                break;
+            case 'BLOCK_PROCESS':
+                (0, processApi_1.blockProcess)(s, p?.pid, p?.reason ?? 'IO', p?.ticks ?? 5);
+                break;
+            case 'UNBLOCK_PROCESS':
+                (0, processApi_1.unblockProcess)(s, p?.pid);
+                break;
+            case 'FORK_PROCESS':
+                (0, processApi_1.forkProcess)(s, p?.pid);
+                break;
+            case 'SET_PRIORITY':
+                (0, processApi_1.setPriority)(s, p?.pid, p?.value);
+                break;
+        }
+    },
+    onTick: s => { (0, cpu_1.executeUnit)(s, complete); (0, workload_1.admitDue)(s); },
+    onSettle: workload_1.admitDue,
+});
+
+},
+"sim/modules/scheduler.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+// 'scheduler' module: CPU scheduler and configuration. Owner: Claude 2.
+const kernelApi_1 = require("../kernelApi");
+const processApi_1 = require("../process/processApi");
+const scheduler_1 = require("../process/scheduler");
+(0, kernelApi_1.registerModule)({
+    id: 'scheduler', owner: 'Claude 2', subsystem: 'SCHEDULER', status: 'implemented', tickOrder: 40,
+    handles: ['RUN_MULTIPLE', 'HEAVY_CPU', 'CONTEXT_SWITCH', 'SET_ALGORITHM', 'SET_QUANTUM', 'SET_CORES', 'SET_CTX_OVERHEAD', 'SET_AGING'],
+    onAction: (s, a, p) => {
+        switch (a) {
+            case 'RUN_MULTIPLE':
+                (0, processApi_1.spawnRandom)(s, p?.count ?? 5, 4, 14, 5, 3);
+                break;
+            case 'HEAVY_CPU':
+                (0, processApi_1.spawnRandom)(s, p?.count ?? 12, 8, 24, 5, 2);
+                break;
+            case 'CONTEXT_SWITCH':
+                (0, scheduler_1.forceSwitch)(s, p?.value);
+                break;
+            case 'SET_ALGORITHM':
+                (0, scheduler_1.setAlgorithm)(s, p?.algorithm);
+                break;
+            case 'SET_QUANTUM':
+                (0, scheduler_1.setQuantum)(s, p?.quantum);
+                break;
+            case 'SET_CORES':
+                (0, scheduler_1.setCoreCount)(s, p?.cores);
+                break;
+            case 'SET_CTX_OVERHEAD':
+                (0, scheduler_1.setCtxOverhead)(s, p?.value);
+                break;
+            case 'SET_AGING':
+                (0, scheduler_1.setAging)(s, p?.value);
+                break;
+        }
+    },
+    onTick: s => { (0, scheduler_1.schedule)(s); (0, scheduler_1.sample)(s); },
+    onSettle: scheduler_1.schedule,
+});
+
+},
+"sim/modules/system.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.BOOT_STAGES = exports.PAGE_SIZE = void 0;
+exports.access = access;
+const kernelApi_1 = require("../kernelApi");
+const processApi_1 = require("../process/processApi");
+const cpu_1 = require("../process/cpu");
+exports.PAGE_SIZE = 1024;
+exports.BOOT_STAGES = ['Power / firmware', 'POST · hardware check', 'Boot device / loader', 'Load kernel image', 'Initialize MMU & drivers', 'Start system services', 'System ready'];
+const live = (s, pid) => pid !== undefined ? (0, kernelApi_1.findProc)(s, pid) : s.processes.find(p => p.pcb.state === 'RUNNING') ?? s.processes.find(p => p.pcb.state === 'READY');
+const eligible = (p) => p && (p.pcb.state === 'RUNNING' || p.pcb.state === 'READY');
+const log = (s, kind, msg, pid, data) => (0, kernelApi_1.emit)(s, 'MEMORY', kind, msg, { pid, data });
+function addTlb(s, p) { if (p.frame === null)
+    return; s.ext.tlb = s.ext.tlb.filter(x => x.pid !== p.pid || x.vpn !== p.vpn); if (s.ext.tlb.length >= 8)
+    s.ext.tlb.shift(); s.ext.tlb.push({ pid: p.pid, vpn: p.vpn, frame: p.frame, accessed: s.clock.tick }); }
+function queue(s, pid, device, operation, duration, extra = {}) { const start = Math.max(s.clock.tick, ...s.ext.jobs.filter(j => j.device === device).map(j => j.end)); const j = { id: s.ext.jobId++, pid, device, operation, start, end: start + duration, ...extra }; s.ext.jobs.push(j); (0, kernelApi_1.emit)(s, 'IO', 'IO_QUEUE', `${device}: ${operation} queued`, { pid, data: { device, job: j.id } }); return j; }
+function trap(s, kind, message, pid) { s.ext.mode = 'KERNEL'; s.ext.kernelUntil = s.clock.tick + 1; (0, kernelApi_1.emit)(s, 'SYSCALL', kind, message, { pid }); }
+function access(s, a = {}, force = false) {
+    let p = live(s, a.pid);
+    if (!p && a.pid === undefined)
+        p = (0, processApi_1.spawnProcess)(s, { name: 'MemoryApp', burst: 32, priority: 3, memPages: 3 }) ?? undefined;
+    if (!eligible(p) || !p)
+        return (0, processApi_1.reject)(s, 'Select a READY or RUNNING process');
+    let address = a.address ?? (force ? (s.ext.pages.find(x => x.pid === p.pid && x.frame === null)?.vpn ?? -1) * exports.PAGE_SIZE : 0);
+    if (force && address < 0)
+        return (0, processApi_1.reject)(s, "All virtual pages are resident; choose another process or create memory pressure", p.pid);
+    if (!Number.isInteger(address) || address < 0 || address >= (p.pcb.memPages + 4) * exports.PAGE_SIZE)
+        return (0, processApi_1.reject)(s, 'Address outside modeled virtual address space', p.pid);
+    let vpn = Math.floor(address / exports.PAGE_SIZE), offset = address % exports.PAGE_SIZE;
+    let page = s.ext.pages.find(x => x.pid === p.pid && x.vpn === vpn);
+    s.ext.accesses++;
+    const hit = s.ext.tlb.find(x => x.pid === p.pid && x.vpn === vpn);
+    s.ext.lastTranslation = { pid: p.pid, address, vpn, offset, frame: page?.frame ?? null, outcome: hit ? 'TLB HIT' : page?.frame != null ? 'TABLE HIT' : 'PAGE FAULT' };
+    log(s, 'MMU', `VA ${address} → page ${vpn} + ${offset}`, p.pid, { vpn, address });
+    if (hit) {
+        s.ext.tlbHits++;
+        log(s, 'TLB_HIT', `TLB hit → frame ${hit.frame}`, p.pid);
+        hit.accessed = s.clock.tick;
+        s.ext.tlb = s.ext.tlb.filter(x => x !== hit).concat(hit);
+    }
+    else {
+        s.ext.tlbMisses++;
+        log(s, 'TLB_MISS', 'TLB miss → page table lookup', p.pid);
+    }
+    if (page?.frame != null) {
+        page.accessed = s.clock.tick;
+        page.ref = true;
+        page.dirty ||= !!a.write;
+        if (a.write)
+            page.words[String(offset)] = a.value ?? 1;
+        s.ext.lastTranslation.value = page.words[String(offset)] ?? 0;
+        addTlb(s, page);
+        log(s, 'RAM_ACCESS', `Physical address ${page.frame * exports.PAGE_SIZE + offset}${a.write ? ' · write' : ''}`, p.pid, { frame: page.frame });
+        return true;
+    }
+    if (!page) {
+        page = { pid: p.pid, vpn, frame: null, loaded: -1, accessed: s.clock.tick, dirty: false, ref: false, words: {} };
+        s.ext.pages.push(page);
+    }
+    s.memory.pageFaults++;
+    s.ext.faults++;
+    log(s, 'PAGE_FAULT', `Page ${vpn} nonresident · block PID ${p.pid}`, p.pid);
+    (0, processApi_1.blockProcess)(s, p.pid, 'MEM');
+    queue(s, p.pid, 'Disk', 'page-in', 4, { vpn, write: a.write, value: a.value, offset });
+    return true;
+}
+function loadPage(s, j) {
+    const p = (0, kernelApi_1.findProc)(s, j.pid), page = s.ext.pages.find(x => x.pid === j.pid && x.vpn === j.vpn);
+    if (!p || p.pcb.state === 'TERMINATED' || !page)
+        return;
+    let frame = s.memory.frames.indexOf(null);
+    if (frame < 0) {
+        const candidates = s.ext.pages.filter(x => x.frame !== null);
+        if (!candidates.length) {
+            (0, processApi_1.reject)(s, 'No replaceable frame', p.pid);
+            (0, processApi_1.terminateProcess)(s, p.pid);
+            return;
+        }
+        let victim;
+        if (s.ext.policy === 'CLOCK') {
+            const sorted = candidates.sort((a, b) => a.frame - b.frame);
+            let i = 0;
+            while (i < sorted.length && sorted[i].frame < s.ext.hand)
+                i++;
+            i %= sorted.length;
+            while (sorted[i].ref) {
+                sorted[i].ref = false;
+                i = (i + 1) % sorted.length;
+            }
+            victim = sorted[i];
+            s.ext.hand = (victim.frame + 1) % s.memory.totalFrames;
+        }
+        else {
+            victim = candidates.sort((a, b) => (s.ext.policy === 'FIFO' ? a.loaded - b.loaded : a.accessed - b.accessed) || a.frame - b.frame)[0];
+        }
+        frame = victim.frame;
+        s.ext.evictions++;
+        if (victim.dirty) {
+            s.ext.writebacks++;
+            log(s, 'WRITEBACK', `Dirty page ${victim.vpn} of P${victim.pid} written to backing store`, victim.pid);
+            victim.dirty = false;
+        }
+        log(s, 'EVICT', `Evict P${victim.pid}:${victim.vpn} from frame ${frame}`, victim.pid, { frame });
+        s.ext.tlb = s.ext.tlb.filter(x => x.pid !== victim.pid || x.vpn !== victim.vpn);
+        victim.frame = null;
+    }
+    page.frame = frame;
+    page.loaded = page.accessed = s.clock.tick;
+    page.ref = true;
+    page.dirty = !!j.write;
+    if (j.write)
+        page.words[String(j.offset ?? 0)] = j.value ?? 1;
+    s.memory.frames[frame] = p.pid;
+    addTlb(s, page);
+    log(s, 'PAGE_IN', `Page ${page.vpn} loaded into frame ${frame}`, p.pid, { frame });
+    if (s.ext.lastTranslation?.pid === p.pid && s.ext.lastTranslation.vpn === page.vpn) {
+        s.ext.lastTranslation.frame = frame;
+        s.ext.lastTranslation.outcome = 'FAULT RESOLVED';
+        s.ext.lastTranslation.value = page.words[String(j.offset ?? 0)] ?? 0;
+    }
+    if (p.pcb.waitReason === 'MEM')
+        (0, processApi_1.unblockProcess)(s, p.pid);
+}
+function detect(s) { const edges = new Map(); for (const r of s.resources)
+    if (r.heldBy !== null)
+        for (const p of r.waiting) {
+            const a = edges.get(p) ?? [];
+            a.push(r.heldBy);
+            edges.set(p, a);
+        } const cycle = new Set(); const walk = (v, path) => { const i = path.indexOf(v); if (i >= 0) {
+    path.slice(i).forEach(x => cycle.add(x));
+    return;
+} if (path.length > s.processes.length)
+    return; for (const n of edges.get(v) ?? [])
+    walk(n, [...path, v]); }; for (const v of edges.keys())
+    walk(v, []); const next = [...cycle].sort((a, b) => a - b); if (next.join() !== s.ext.deadlocked.join()) {
+    (0, kernelApi_1.emit)(s, 'KERNEL', next.length ? 'DEADLOCK' : 'DEADLOCK_CLEAR', next.length ? `Circular wait: ${next.map(x => 'P' + x).join(' ↔ ')}` : 'Circular wait cleared', { level: next.length ? 'error' : 'info' });
+} s.ext.deadlocked = next; }
+function grant(s) { for (const r of s.resources) {
+    r.waiting = r.waiting.filter(pid => { const p = (0, kernelApi_1.findProc)(s, pid); return p?.pcb.state === 'WAITING' && p.pcb.waitReason === 'RESOURCE'; });
+    if (r.heldBy === null && r.waiting.length) {
+        const pid = r.waiting.shift();
+        const p = (0, kernelApi_1.findProc)(s, pid);
+        r.heldBy = pid;
+        p.pcb.owns.push(r.id);
+        (0, kernelApi_1.emit)(s, 'KERNEL', 'RESOURCE_GRANT', `${r.name} granted to P${pid}`, { pid, data: { resource: r.id } });
+        (0, processApi_1.unblockProcess)(s, pid);
+    }
+} detect(s); }
+function request(s, p, rid) { const r = s.resources.find(x => x.id === rid); if (!r || !eligible(p))
+    return (0, processApi_1.reject)(s, 'Select an eligible process and resource'); if (r.heldBy === p.pid)
+    return (0, processApi_1.reject)(s, 'Process already owns this resource', p.pid); if (r.heldBy === null) {
+    r.heldBy = p.pid;
+    p.pcb.owns.push(r.id);
+    (0, kernelApi_1.emit)(s, 'KERNEL', 'RESOURCE_GRANT', `P${p.pid} acquired ${r.name}`, { pid: p.pid, data: { resource: r.id } });
+}
+else {
+    (0, processApi_1.blockProcess)(s, p.pid, 'RESOURCE');
+    r.waiting.push(p.pid);
+    (0, kernelApi_1.emit)(s, 'KERNEL', 'RESOURCE_WAIT', `P${p.pid} waits for ${r.name} held by P${r.heldBy}`, { pid: p.pid, data: { resource: r.id } });
+} detect(s); return true; }
+function release(s, p, rid) { const r = s.resources.find(x => x.id === rid); if (!r || r.heldBy !== p.pid)
+    return (0, processApi_1.reject)(s, 'Process does not own this resource', p.pid); r.heldBy = null; p.pcb.owns = p.pcb.owns.filter(x => x !== rid); (0, kernelApi_1.emit)(s, 'KERNEL', 'RESOURCE_RELEASE', `P${p.pid} released ${r.name}`, { pid: p.pid }); grant(s); return true; }
+(0, kernelApi_1.registerModule)({ id: 'memory', owner: 'Kernel Pulse', subsystem: 'MEMORY', status: 'implemented', tickOrder: 50, handles: ['MEMORY_PRESSURE', 'PAGE_FAULT', 'MEM_ACCESS', 'SET_PAGE_POLICY'], onAction(s, a, p = {}) { if (a === 'MEM_ACCESS' || a === 'PAGE_FAULT') {
+        access(s, p, a === 'PAGE_FAULT');
+    }
+    else if (a === 'SET_PAGE_POLICY') {
+        if (p.policy)
+            s.ext.policy = p.policy;
+        log(s, 'CONFIG', `Replacement: ${s.ext.policy}`);
+    }
+    else {
+        let n = 0;
+        while (s.memory.frames.filter(x => x === null).length > 0 && n++ < 64) {
+            const free = s.memory.frames.filter(x => x === null).length;
+            (0, processApi_1.spawnProcess)(s, { name: `Mem${s.nextPid}`, burst: 50, priority: 5, memPages: Math.min(8, free) });
+        }
+        const target = live(s);
+        if (target)
+            access(s, { pid: target.pid, address: target.pcb.memPages * exports.PAGE_SIZE }, true);
+    } }, onTick(s) { s.ext.memoryHistory.push({ t: s.clock.tick, used: s.memory.frames.filter(x => x !== null).length, faults: s.ext.faults }); if (s.ext.memoryHistory.length > 120)
+        s.ext.memoryHistory.shift(); } });
+(0, kernelApi_1.registerModule)({ id: 'resource', owner: 'Kernel Pulse', subsystem: 'KERNEL', status: 'implemented', tickOrder: 35, handles: ['CREATE_DEADLOCK', 'REQUEST_RESOURCE', 'RELEASE_RESOURCE', 'RESOLVE_DEADLOCK'], onAction(s, a, p = {}) { if (a === 'CREATE_DEADLOCK') {
+        if (s.resources.some(r => r.heldBy !== null))
+            return void (0, processApi_1.reject)(s, 'Release existing resources or reset before the classic deadlock demo');
+        if (s.memory.frames.filter(x => x === null).length < 2)
+            return void (0, processApi_1.reject)(s, 'Need two free frames for deadlock demo');
+        const x = (0, processApi_1.spawnProcess)(s, { name: 'Lock-A', burst: 50, priority: 2, memPages: 1 }), y = (0, processApi_1.spawnProcess)(s, { name: 'Lock-B', burst: 50, priority: 2, memPages: 1 });
+        if (x && y) {
+            request(s, x, 'R1');
+            request(s, y, 'R2');
+            request(s, x, 'R2');
+            request(s, y, 'R1');
+        }
+    }
+    else if (a === 'RESOLVE_DEADLOCK') {
+        const pid = p.pid && s.ext.deadlocked.includes(p.pid) ? p.pid : s.ext.deadlocked[0];
+        if (pid !== undefined)
+            (0, processApi_1.terminateProcess)(s, pid);
+        else
+            (0, processApi_1.reject)(s, 'No detected deadlock');
+        grant(s);
+    }
+    else {
+        const proc = live(s, p.pid);
+        if (proc) {
+            if (a === 'REQUEST_RESOURCE')
+                request(s, proc, p.resource ?? 'R1');
+            else
+                release(s, proc, p.resource ?? 'R1');
+        }
+        else
+            (0, processApi_1.reject)(s, 'Select a process');
+    } }, onTick: grant, onSettle: grant });
+function diskSeek(s, block) { s.ext.diskMoves += Math.abs(block - s.ext.diskHead); s.ext.diskHead = block; s.ext.diskHistory.push(block); if (s.ext.diskHistory.length > 40)
+    s.ext.diskHistory.shift(); }
+function interrupt(s, device, pid) { s.ext.interrupts++; s.ext.lastInterrupt = device; trap(s, 'INTERRUPT', `IRQ from ${device} → interrupt handler`, pid); (0, kernelApi_1.emit)(s, 'KERNEL', 'ISR', `ISR acknowledges ${device}`, { pid, data: { device } }); }
+(0, kernelApi_1.registerModule)({ id: 'io', owner: 'Kernel Pulse', subsystem: 'IO', status: 'implemented', tickOrder: 15, handles: ['IO_REQUEST', 'HARDWARE_INTERRUPT', 'FILE_CREATE', 'FILE_DELETE', 'FILE_READ'], onAction(s, a, p = {}) { if (a === 'HARDWARE_INTERRUPT') {
+        interrupt(s, p.device ?? 'Keyboard');
+        return;
+    } if (a === 'FILE_CREATE') {
+        const name = (p.file ?? `file-${s.ext.files.length + 1}.txt`).trim();
+        const size = p.value ?? 3;
+        if (!/^[\w.-]{1,24}$/.test(name) || s.ext.files.some(f => f.name === name) || !Number.isInteger(size) || size < 1 || size > 12)
+            return void (0, processApi_1.reject)(s, 'Invalid file name or size, or file already exists');
+        const free = s.ext.disk.map((v, i) => v === null ? i : -1).filter(x => x >= 0);
+        if (free.length < size)
+            return void (0, processApi_1.reject)(s, 'Disk full');
+        const blocks = free.slice(0, size);
+        blocks.forEach(b => s.ext.disk[b] = name);
+        s.ext.files.push({ name, blocks, bytes: size * 1024, owner: 'user' });
+        trap(s, 'FILE_CREATE', `open/write ${name} · ${size} blocks`);
+        diskSeek(s, blocks[blocks.length - 1]);
+        (0, kernelApi_1.emit)(s, 'DISK', 'DISK_WRITE', `${name}: allocate blocks ${blocks.join(', ')}`);
+        return;
+    } if (a === 'FILE_DELETE') {
+        const f = s.ext.files.find(x => x.name === p.file);
+        if (!f)
+            return void (0, processApi_1.reject)(s, 'Select a file');
+        if (s.ext.jobs.some(j => j.file === f.name))
+            return void (0, processApi_1.reject)(s, 'File read in flight');
+        f.blocks.forEach(b => s.ext.disk[b] = null);
+        s.ext.files = s.ext.files.filter(x => x !== f);
+        trap(s, 'FILE_DELETE', `unlink ${f.name}`);
+        (0, kernelApi_1.emit)(s, 'DISK', 'DISK_FREE', `${f.blocks.length} disk blocks freed`);
+        return;
+    } let proc = live(s, p.pid); if (!proc && p.pid === undefined)
+        proc = (0, processApi_1.spawnProcess)(s, { name: 'IO-App', burst: 24, priority: 2, memPages: 2 }) ?? undefined; if (!proc || !eligible(proc))
+        return void (0, processApi_1.reject)(s, 'Select an eligible process'); const file = a === 'FILE_READ' ? s.ext.files.find(x => x.name === p.file) : undefined; if (a === 'FILE_READ' && !file)
+        return void (0, processApi_1.reject)(s, 'Select a file'); const device = file ? 'Disk' : p.device ?? 'Disk'; trap(s, 'SYSCALL', `${file ? 'read(' + file.name + ')' : device + ' request'}`, proc.pid); (0, processApi_1.blockProcess)(s, proc.pid, 'IO'); queue(s, proc.pid, device, file ? 'read ' + file.name : 'read', Math.max(2, Math.min(20, p.ticks ?? 5)), { file: file?.name }); }, onTick(s) { const due = s.ext.jobs.filter(j => j.end <= s.clock.tick); s.ext.jobs = s.ext.jobs.filter(j => j.end > s.clock.tick); for (const j of due) {
+        if (j.device === 'Disk') {
+            const f = s.ext.files.find(x => x.name === j.file);
+            diskSeek(s, f?.blocks.at(-1) ?? (j.id * 7) % s.ext.disk.length);
+        }
+        s.ext.ioDone++;
+        (0, kernelApi_1.emit)(s, 'IO', 'DMA_DONE', `${j.device}: transfer complete`, { pid: j.pid, data: { device: j.device } });
+        interrupt(s, j.device, j.pid);
+        if (j.vpn !== undefined)
+            loadPage(s, j);
+        else if ((0, kernelApi_1.findProc)(s, j.pid)?.pcb.waitReason === 'IO')
+            (0, processApi_1.unblockProcess)(s, j.pid);
+    } } });
+(0, kernelApi_1.registerModule)({ id: 'kernel', owner: 'Kernel Pulse', subsystem: 'KERNEL', status: 'implemented', tickOrder: 10, handles: ['BOOT', 'SHUTDOWN', 'SYSTEM_CALL', 'SYNC_DEMO', 'SET_TRACE'], onAction(s, a, p = {}) { if (a === 'SET_TRACE') {
+        s.ext.traceInstructions = !!p.value;
+        (0, kernelApi_1.emit)(s, 'KERNEL', 'CONFIG', `Instruction tracing ${s.ext.traceInstructions ? 'on' : 'off'}`);
+        return;
+    } if (a === 'BOOT') {
+        if (s.ext.power !== 'OFF')
+            return void (0, processApi_1.reject)(s, 'Shut down before booting');
+        s.ext.power = 'BOOTING';
+        s.ext.bootStage = 0;
+        s.ext.bootAt = s.clock.tick;
+        s.ext.bootHistory = [exports.BOOT_STAGES[0]];
+        (0, kernelApi_1.emit)(s, 'KERNEL', 'BOOT_STAGE', exports.BOOT_STAGES[0]);
+    }
+    else if (a === 'SHUTDOWN') {
+        for (const proc of s.processes.filter(x => x.pcb.state !== 'TERMINATED'))
+            (0, processApi_1.terminateProcess)(s, proc.pid);
+        s.pending = [];
+        s.arrivals = [];
+        s.script = [];
+        s.ext.jobs = [];
+        s.ext.deadlocked = [];
+        s.ext.tlb = [];
+        s.ext.power = 'OFF';
+        s.booted = false;
+        s.ext.bootStage = -1;
+        s.ext.sync.active = false;
+        s.ext.mode = 'USER';
+        (0, kernelApi_1.emit)(s, 'KERNEL', 'SHUTDOWN', 'Resources released · virtual computer powered off');
+    }
+    else if (a === 'SYSTEM_CALL') {
+        const proc = live(s, p.pid);
+        const call = p.value ?? 1;
+        const calls = { 1: ['getpid', proc?.pid ?? 0], 2: ['getppid', proc?.pcb.ppid ?? 0], 3: ['clock', s.clock.tick], 4: ['resident_frames', s.memory.frames.filter(x => x === proc?.pid).length] };
+        const [name, result] = calls[call] ?? calls[1];
+        trap(s, 'SYSCALL', `${name}() enters kernel`, proc?.pid);
+        (0, kernelApi_1.emit)(s, 'KERNEL', 'SYSCALL_RETURN', `Kernel returns ${result} to caller`, { pid: proc?.pid, data: { value: result } });
+        if (proc?.pcb.core !== null && proc?.pcb.core !== undefined) {
+            const c = s.cores[proc.pcb.core];
+            c.regs.r3 = result;
+        }
+    }
+    else {
+        s.ext.sync = { counter: 0, reads: [0, 0], stage: 0, locked: !!p.locked, expected: 2, active: true, result: 'Running' };
+        (0, kernelApi_1.emit)(s, 'KERNEL', 'SYNC', p.locked ? 'Mutex protected increments' : 'Unprotected concurrent increments');
+    } }, onTick(s) { if (s.ext.power === 'BOOTING') {
+        const i = Math.min(6, s.clock.tick - s.ext.bootAt);
+        if (i !== s.ext.bootStage) {
+            s.ext.bootStage = i;
+            s.ext.bootHistory.push(exports.BOOT_STAGES[i]);
+            (0, kernelApi_1.emit)(s, 'KERNEL', 'BOOT_STAGE', exports.BOOT_STAGES[i]);
+        }
+        if (i === 6) {
+            s.ext.power = 'ON';
+            s.booted = true;
+            s.cores = s.cores.map(c => (0, cpu_1.newCore)(c.id));
+        }
+        return;
+    } if (s.ext.power !== 'ON')
+        return; if (s.ext.mode === 'KERNEL' && s.ext.kernelUntil <= s.clock.tick) {
+        s.ext.mode = 'USER';
+        (0, kernelApi_1.emit)(s, 'SYSCALL', 'MODE_RETURN', 'Return to user mode');
+    } const z = s.ext.sync; if (z.active) {
+        const i = z.stage++;
+        if (z.locked) {
+            if (i === 0 || i === 2) {
+                z.reads[i / 2] = z.counter;
+                z.result = `T${i / 2 + 1} acquires mutex · reads ${z.counter}`;
+            }
+            else {
+                z.counter = z.reads[(i - 1) / 2] + 1;
+                z.result = `T${(i + 1) / 2} writes ${z.counter} · unlocks`;
+            }
+        }
+        else {
+            if (i < 2) {
+                z.reads[i] = z.counter;
+                z.result = `T${i + 1} reads ${z.counter}`;
+            }
+            else {
+                z.counter = z.reads[i - 2] + 1;
+                z.result = `T${i - 1} writes ${z.counter}`;
+            }
+        }
+        (0, kernelApi_1.emit)(s, 'KERNEL', 'SYNC', z.result);
+        if (z.stage === 4) {
+            z.active = false;
+            z.result = z.counter === 2 ? 'Correct result · 2' : 'Lost update · expected 2, got 1';
+            (0, kernelApi_1.emit)(s, 'KERNEL', 'SYNC_RESULT', z.result);
+        }
+    } } });
+
+},
+"sim/process/cpu.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.newCore = exports.touch = void 0;
+exports.saveContext = saveContext;
+exports.executeUnit = executeUnit;
+const kernelApi_1 = require("../kernelApi");
+const program_1 = require("./program");
+const touch = (s, p, field) => { p.pcb.touched[field] = s.clock.tick; };
+exports.touch = touch;
+const newCore = (id) => ({
+    id, runningPid: null, utilization: 0, phase: 'IDLE', ctxLeft: 0, sliceUsed: 0, lastPid: null, regs: (0, program_1.freshRegisters)(), ir: '', changed: [],
+    busyTicks: 0, idleTicks: 0, ctxTicks: 0, ctxCount: 0,
+});
+exports.newCore = newCore;
+/** SAVE half of a context switch: the core's live registers are written back to the PCB and the core is released. */
+function saveContext(s, core, p, reason) {
+    p.pcb.registers = { ...core.regs };
+    p.pcb.saved = { tick: s.clock.tick, core: core.id, pc: p.pcb.pc, registers: { ...core.regs }, reason };
+    p.pcb.lastCore = core.id;
+    p.pcb.core = null;
+    (0, exports.touch)(s, p, 'registers');
+    (0, exports.touch)(s, p, 'core');
+    core.lastPid = p.pid;
+    core.runningPid = null;
+    core.phase = 'IDLE';
+    core.utilization = 0;
+    core.sliceUsed = 0;
+    core.ctxLeft = 0;
+}
+function addSeg(s, core, kind, pid) {
+    const t = s.clock.tick;
+    for (let i = s.gantt.length - 1; i >= 0 && i >= s.gantt.length - 64; i--) {
+        const g = s.gantt[i];
+        if (g.core !== core)
+            continue;
+        if (g.kind === kind && g.pid === pid && g.end === t - 1) {
+            g.end = t;
+            return;
+        }
+        break;
+    }
+    s.gantt.push({ core, start: t - 1, end: t, kind, pid });
+    if (s.gantt.length > 1500)
+        s.gantt.splice(0, s.gantt.length - 1500);
+}
+/** Executes ONE simulation unit (the interval [t-1, t)) for every core and updates per-process time accounting.
+ *  Called by the 'process' module at the start of each tick, before arrivals and scheduling decisions. */
+function executeUnit(s, finish) {
+    for (const p of s.processes) {
+        if (p.pcb.state === 'READY')
+            p.pcb.waitTime++;
+        else if (p.pcb.state === 'WAITING') {
+            if (p.pcb.waitReason === 'SUSPEND')
+                p.pcb.suspendedTime++;
+            else
+                p.pcb.blockedTime++;
+        }
+    }
+    let busy = 0;
+    for (const c of s.cores) {
+        const p = c.runningPid !== null ? (0, kernelApi_1.findProc)(s, c.runningPid) : undefined;
+        if (!p || p.pcb.state !== 'RUNNING') {
+            c.runningPid = null;
+            c.phase = 'IDLE';
+            c.utilization = 0;
+            c.idleTicks++;
+            c.ir = '';
+            c.changed = [];
+            addSeg(s, c.id, 'IDLE', -1);
+            continue;
+        }
+        busy++;
+        if (c.phase === 'SWITCH') {
+            c.ctxTicks++;
+            p.pcb.ctxTime++;
+            addSeg(s, c.id, 'CTX', p.pid);
+            c.ir = 'context switch';
+            c.changed = [];
+            if (--c.ctxLeft <= 0)
+                c.phase = 'RUN';
+            continue;
+        }
+        const d = (0, program_1.decode)(p.pid, p.pcb.pc, p.pcb.burst);
+        if (s.ext.traceInstructions && d.op === 'STORE') {
+            (0, kernelApi_1.moduleFor)('MEM_ACCESS')?.onAction?.(s, 'MEM_ACCESS', { pid: p.pid, address: d.imm ?? 0, write: true, value: c.regs[d.src] });
+            if (p.pcb.state === 'WAITING') {
+                p.pcb.ctxTime++;
+                c.ctxTicks++;
+                addSeg(s, c.id, 'CTX', p.pid);
+                continue;
+            }
+        }
+        const before = { ...c.regs };
+        c.changed = (0, program_1.execute)(c.regs, d);
+        c.ir = d.text;
+        if (s.ext.traceInstructions && d.op === 'SYSCALL') {
+            (0, kernelApi_1.moduleFor)('SYSTEM_CALL')?.onAction?.(s, 'SYSTEM_CALL', { pid: p.pid, value: d.imm });
+            c.changed = Object.keys(c.regs).filter(k => c.regs[k] !== before[k]);
+        }
+        p.pcb.pc++;
+        p.pcb.burstRemaining--;
+        p.pcb.cpuTime++;
+        c.sliceUsed++;
+        c.busyTicks++;
+        c.utilization = 1;
+        (0, exports.touch)(s, p, 'pc');
+        if (c.changed.length)
+            (0, exports.touch)(s, p, 'registers');
+        addSeg(s, c.id, 'RUN', p.pid);
+        (0, kernelApi_1.emit)(s, 'CPU', 'INSTRUCTION', `Core ${c.id} · ${d.text}`, { pid: p.pid, data: { core: c.id, pc: p.pcb.pc, op: d.op } });
+        if (p.pcb.burstRemaining <= 0)
+            finish(s, p, c);
+    }
+    s.sched.unitBusy = busy;
+}
+
+},
+"sim/process/processApi.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.byName = exports.LIMITS = void 0;
+exports.reject = reject;
+exports.validateSpec = validateSpec;
+exports.createProcess = createProcess;
+exports.stagePcb = stagePcb;
+exports.stageMem = stageMem;
+exports.enqueue = enqueue;
+exports.stageReady = stageReady;
+exports.admitInstant = admitInstant;
+exports.spawnProcess = spawnProcess;
+exports.spawnRandom = spawnRandom;
+exports.releaseMemory = releaseMemory;
+exports.releaseResources = releaseResources;
+exports.finishProcess = finishProcess;
+exports.terminateProcess = terminateProcess;
+exports.suspendProcess = suspendProcess;
+exports.resumeProcess = resumeProcess;
+exports.blockProcess = blockProcess;
+exports.unblockProcess = unblockProcess;
+exports.wakeDue = wakeDue;
+exports.forkProcess = forkProcess;
+exports.setPriority = setPriority;
+const kernelApi_1 = require("../kernelApi");
+const cpu_1 = require("./cpu");
+const program_1 = require("./program");
+exports.LIMITS = { minBurst: 2, maxBurst: 99, maxPri: 9, maxPages: 16, maxHistory: 150 };
+function reject(s, message, pid) {
+    (0, kernelApi_1.emit)(s, 'KERNEL', 'REJECTED', message, { pid, level: 'warn' });
+    return false;
+}
+function validateSpec(spec) {
+    const int = (v) => typeof v === 'number' && Number.isInteger(v);
+    if (!int(spec.burst) || spec.burst < exports.LIMITS.minBurst || spec.burst > exports.LIMITS.maxBurst)
+        return `CPU burst must be a whole number from ${exports.LIMITS.minBurst} to ${exports.LIMITS.maxBurst}`;
+    if (!int(spec.priority) || spec.priority < 1 || spec.priority > exports.LIMITS.maxPri)
+        return `Priority must be a whole number from 1 (most urgent) to ${exports.LIMITS.maxPri}`;
+    if (!int(spec.memPages) || spec.memPages < 1 || spec.memPages > exports.LIMITS.maxPages)
+        return `Memory must be 1 to ${exports.LIMITS.maxPages} frames`;
+    if (spec.name !== undefined && !/^[\w.\-]{1,14}$/.test(spec.name))
+        return 'Name must be 1-14 letters, digits, dot, dash or underscore';
+    return null;
+}
+const byName = (s, name) => [...s.processes].reverse().find(p => p.name === name && p.pcb.state !== 'TERMINATED');
+exports.byName = byName;
+const alive = (p) => p.pcb.state !== 'TERMINATED';
+/** Allocates the PID, builds the PCB in state NEW and emits REQUEST, SYSCALL, PID_ALLOC. */
+function createProcess(s, spec, how = 'request') {
+    const pid = s.nextPid++;
+    (0, kernelApi_1.emit)(s, 'USER', 'REQUEST', how === 'fork' ? `PID ${spec.ppid} asks the kernel to fork a child` : 'User requests a new process', { pid });
+    (0, kernelApi_1.emit)(s, 'SYSCALL', 'SYSCALL', how === 'fork' ? 'fork() trap enters the kernel' : 'fork/exec trap enters the kernel', { pid });
+    (0, kernelApi_1.emit)(s, 'KERNEL', 'PID_ALLOC', `PID ${pid} generated`, { pid });
+    const t = s.clock.tick;
+    const p = {
+        pid, name: spec.name ?? `proc-${pid}`,
+        pcb: {
+            pid, state: 'NEW', priority: spec.priority, pc: 0, registers: (0, program_1.freshRegisters)(), burstRemaining: spec.burst, memBase: -1, memPages: spec.memPages, createdAt: t,
+            ppid: spec.ppid ?? 0, burst: spec.burst, arrival: -1, firstRun: -1, completedAt: -1, core: null, lastCore: null, cpuTime: 0, waitTime: 0, blockedTime: 0,
+            suspendedTime: 0, ctxTime: 0, switchIns: 0, preemptions: 0, readySince: -1, readySeq: -1, level: 0, runPriority: spec.priority, waitReason: null, wakeAt: -1, exit: null, owns: [], saved: null,
+            touched: { state: t },
+        },
+    };
+    s.processes.push(p);
+    const dead = s.processes.filter(x => x.pcb.state === 'TERMINATED');
+    if (dead.length > exports.LIMITS.maxHistory) {
+        const drop = new Set(dead.slice(0, dead.length - exports.LIMITS.maxHistory).map(x => x.pid));
+        s.processes = s.processes.filter(x => !drop.has(x.pid));
+    }
+    return p;
+}
+// ---- admission stages (run in one tick by admitInstant, or one per tick by the START_PROCESS pipeline in modules/lifecycle.ts) ----
+function stagePcb(s, p) { (0, kernelApi_1.emit)(s, 'KERNEL', 'PCB_INIT', `PCB initialized for PID ${p.pid} (priority ${p.pcb.priority})`, { pid: p.pid }); }
+/** Current (Claude 1) first-fit frame allocation, kept unchanged until Claude 3 replaces it. Returns false and terminates the process on failure. */
+function stageMem(s, p) {
+    const free = s.memory.frames.map((f, i) => (f === null ? i : -1)).filter(i => i >= 0);
+    if (free.length < p.pcb.memPages) {
+        (0, kernelApi_1.emit)(s, 'MEMORY', 'MEM_FAIL', `Not enough free frames for PID ${p.pid}`, { pid: p.pid, level: 'error' });
+        p.pcb.exit = 'alloc-failed';
+        p.pcb.completedAt = s.clock.tick;
+        (0, kernelApi_1.setProcState)(s, p, 'TERMINATED', 'KERNEL', `PID ${p.pid} NEW -> TERMINATED (allocation failed)`, { reason: 'allocation failed' });
+        (0, cpu_1.touch)(s, p, 'state');
+        return false;
+    }
+    free.slice(0, p.pcb.memPages).forEach(i => (s.memory.frames[i] = p.pid));
+    free.slice(0, p.pcb.memPages).forEach((frame, vpn) => s.ext.pages.push({ pid: p.pid, vpn, frame, loaded: s.clock.tick, accessed: s.clock.tick, dirty: false, ref: false, words: {} }));
+    for (let vpn = p.pcb.memPages; vpn < p.pcb.memPages + 4; vpn++)
+        s.ext.pages.push({ pid: p.pid, vpn, frame: null, loaded: -1, accessed: -1, dirty: false, ref: false, words: {} });
+    p.pcb.memBase = free[0];
+    p.pcb.registers.sp = (free[0] + p.pcb.memPages) * 1024;
+    (0, cpu_1.touch)(s, p, 'memory');
+    (0, kernelApi_1.emit)(s, 'MEMORY', 'MEM_ALLOC', `${p.pcb.memPages} frames allocated to PID ${p.pid}`, { pid: p.pid, data: { frames: p.pcb.memPages } });
+    return true;
+}
+function enqueue(s, p) {
+    p.pcb.readySince = s.clock.tick;
+    p.pcb.readySeq = s.sched.seq++;
+    if (p.pcb.arrival < 0)
+        p.pcb.arrival = s.clock.tick;
+    s.sched.ready.push(p.pid);
+}
+function stageReady(s, p) {
+    (0, kernelApi_1.setProcState)(s, p, 'READY', 'SCHEDULER', `PID ${p.pid} NEW -> READY (enters ready queue)`, { reason: 'admitted' });
+    (0, cpu_1.touch)(s, p, 'state');
+    enqueue(s, p);
+}
+function admitInstant(s, p) { stagePcb(s, p); if (stageMem(s, p))
+    stageReady(s, p); }
+/** Create + admit in the same tick (used by scenarios, heavy load, fork). */
+function spawnProcess(s, spec, how = 'request') {
+    const err = validateSpec(spec);
+    if (err) {
+        reject(s, err);
+        return null;
+    }
+    const p = createProcess(s, spec, how);
+    admitInstant(s, p);
+    return p;
+}
+function spawnRandom(s, count, burstMin, burstMax, prioMax, memMax) {
+    const out = [];
+    for (let i = 0; i < count; i++) {
+        const priority = 1 + Math.floor((0, kernelApi_1.rand)(s) * prioMax), burst = burstMin + Math.floor((0, kernelApi_1.rand)(s) * (burstMax - burstMin + 1)), memPages = 1 + Math.floor((0, kernelApi_1.rand)(s) * memMax);
+        const p = spawnProcess(s, { burst, priority, memPages });
+        if (p)
+            out.push(p);
+    }
+    return out;
+}
+// ---- memory / resource cleanup ----
+function releaseMemory(s, p) {
+    s.ext.pages = s.ext.pages.filter(x => x.pid !== p.pid);
+    s.ext.tlb = s.ext.tlb.filter(x => x.pid !== p.pid);
+    s.ext.jobs = s.ext.jobs.filter(x => x.pid !== p.pid);
+    const n = s.memory.frames.filter(f => f === p.pid).length;
+    s.memory.frames = s.memory.frames.map(f => (f === p.pid ? null : f));
+    if (n > 0)
+        (0, kernelApi_1.emit)(s, 'MEMORY', 'MEM_FREE', `${n} frames released from PID ${p.pid}`, { pid: p.pid, data: { frames: n } });
+    return n;
+}
+function releaseResources(s, p) {
+    for (const r of s.resources) {
+        if (r.heldBy === p.pid)
+            r.heldBy = null;
+        r.waiting = r.waiting.filter(x => x !== p.pid);
+    }
+    p.pcb.owns = [];
+}
+const dropFromReady = (s, pid) => { s.sched.ready = s.sched.ready.filter(x => x !== pid); };
+/** The single exit path for completion and kill: stops execution, frees the core, memory and resources, emits STATE then MEM_FREE. */
+function finishProcess(s, p, exit, message, core) {
+    if (core)
+        (0, cpu_1.saveContext)(s, core, p, exit === 'completed' ? 'process finished' : 'process killed');
+    dropFromReady(s, p.pid);
+    s.pending = s.pending.filter(x => x.pid !== p.pid);
+    p.pcb.exit = exit;
+    p.pcb.completedAt = s.clock.tick;
+    p.pcb.waitReason = null;
+    p.pcb.wakeAt = -1;
+    (0, kernelApi_1.setProcState)(s, p, 'TERMINATED', 'KERNEL', message, { ...(core ? { core: core.id } : {}), reason: exit === 'completed' ? 'burst complete' : 'killed' });
+    (0, cpu_1.touch)(s, p, 'state');
+    releaseMemory(s, p);
+    releaseResources(s, p);
+    for (const c of s.processes)
+        if (c.pcb.ppid === p.pid && alive(c)) {
+            c.pcb.ppid = 0;
+            (0, cpu_1.touch)(s, c, 'ppid');
+        }
+}
+function terminateProcess(s, pid) {
+    const p = pid === undefined ? undefined : (0, kernelApi_1.findProc)(s, pid);
+    if (!p)
+        return reject(s, pid === undefined ? 'Select a process to terminate first' : `PID ${pid} does not exist`);
+    if (!alive(p))
+        return reject(s, `PID ${pid} is already terminated`, pid);
+    const core = p.pcb.core !== null ? s.cores[p.pcb.core] : undefined;
+    finishProcess(s, p, 'killed', `PID ${p.pid} ${p.pcb.state} -> TERMINATED (killed)`, core);
+    return true;
+}
+// ---- suspend / resume / block / unblock ----
+const waitInto = (s, p, reason, label, wakeAt = -1) => {
+    const from = p.pcb.state;
+    if (from === 'RUNNING') {
+        const c = s.cores[p.pcb.core];
+        (0, cpu_1.saveContext)(s, c, p, label);
+    }
+    dropFromReady(s, p.pid);
+    p.pcb.waitReason = reason;
+    p.pcb.wakeAt = wakeAt;
+    (0, kernelApi_1.setProcState)(s, p, 'WAITING', 'KERNEL', `PID ${p.pid} ${from} -> WAITING (${label})`, { reason: label, ...(from === 'RUNNING' ? { core: p.pcb.lastCore ?? 0 } : {}) });
+    (0, cpu_1.touch)(s, p, 'state');
+};
+const wake = (s, p, label) => {
+    p.pcb.waitReason = null;
+    p.pcb.wakeAt = -1;
+    (0, kernelApi_1.setProcState)(s, p, 'READY', 'SCHEDULER', `PID ${p.pid} WAITING -> READY (${label})`, { reason: label });
+    (0, cpu_1.touch)(s, p, 'state');
+    enqueue(s, p);
+};
+function suspendProcess(s, pid) {
+    const p = pid === undefined ? undefined : (0, kernelApi_1.findProc)(s, pid);
+    if (!p)
+        return reject(s, pid === undefined ? 'Select a process to suspend first' : `PID ${pid} does not exist`);
+    const st = p.pcb.state;
+    if (st === 'NEW')
+        return reject(s, `PID ${pid} is still being admitted (NEW); it cannot be suspended yet`, pid);
+    if (st === 'TERMINATED')
+        return reject(s, `PID ${pid} is terminated`, pid);
+    if (st === 'WAITING')
+        return reject(s, `PID ${pid} is already WAITING (${p.pcb.waitReason})`, pid);
+    waitInto(s, p, 'SUSPEND', 'suspended by user');
+    return true;
+}
+function resumeProcess(s, pid) {
+    const p = pid === undefined ? undefined : (0, kernelApi_1.findProc)(s, pid);
+    if (!p)
+        return reject(s, pid === undefined ? 'Select a process to resume first' : `PID ${pid} does not exist`);
+    if (p.pcb.state !== 'WAITING' || p.pcb.waitReason !== 'SUSPEND')
+        return reject(s, `PID ${pid} is not suspended (state ${p.pcb.state})`, pid);
+    wake(s, p, 'resumed by user');
+    return true;
+}
+/** Hook for Claude 3/4. `ticks` is only for the console demo; real subsystems omit it and call unblockProcess() on completion. */
+function blockProcess(s, pid, reason = 'IO', ticks) {
+    const p = pid === undefined ? undefined : (0, kernelApi_1.findProc)(s, pid);
+    if (!p)
+        return reject(s, pid === undefined ? 'Select a process to block first' : `PID ${pid} does not exist`);
+    if (p.pcb.state !== 'RUNNING' && p.pcb.state !== 'READY')
+        return reject(s, `PID ${pid} is ${p.pcb.state}; only READY or RUNNING processes can block`, pid);
+    waitInto(s, p, reason, `blocked on ${reason}`, ticks && ticks > 0 ? s.clock.tick + ticks : -1);
+    return true;
+}
+function unblockProcess(s, pid) {
+    const p = pid === undefined ? undefined : (0, kernelApi_1.findProc)(s, pid);
+    if (!p)
+        return reject(s, pid === undefined ? 'Select a process first' : `PID ${pid} does not exist`);
+    if (p.pcb.state !== 'WAITING' || p.pcb.waitReason === 'SUSPEND')
+        return reject(s, `PID ${pid} is not blocked on a device or resource`, pid);
+    wake(s, p, `${p.pcb.waitReason} wait finished`);
+    return true;
+}
+function wakeDue(s) {
+    for (const p of s.processes)
+        if (p.pcb.state === 'WAITING' && p.pcb.wakeAt >= 0 && p.pcb.wakeAt <= s.clock.tick && p.pcb.waitReason !== 'SUSPEND')
+            wake(s, p, `${p.pcb.waitReason} wait finished`);
+}
+function forkProcess(s, pid) {
+    const par = pid === undefined ? undefined : (0, kernelApi_1.findProc)(s, pid);
+    if (!par)
+        return reject(s, pid === undefined ? 'Select a parent process first' : `PID ${pid} does not exist`);
+    if (par.pcb.state === 'NEW' || par.pcb.state === 'TERMINATED')
+        return reject(s, `PID ${pid} is ${par.pcb.state}; it cannot fork`, pid);
+    const c = spawnProcess(s, { name: `${par.name.slice(0, 11)}.c`, burst: Math.max(exports.LIMITS.minBurst, Math.round(par.pcb.burst / 2)), priority: par.pcb.priority, memPages: Math.max(1, par.pcb.memPages - 1), ppid: par.pid }, 'fork');
+    return !!c;
+}
+function setPriority(s, pid, value) {
+    const p = pid === undefined ? undefined : (0, kernelApi_1.findProc)(s, pid);
+    if (!p || !alive(p))
+        return reject(s, 'Select a live process first');
+    if (value === undefined || !Number.isInteger(value) || value < 1 || value > exports.LIMITS.maxPri)
+        return reject(s, `Priority must be 1..${exports.LIMITS.maxPri}`, pid);
+    const old = p.pcb.priority;
+    p.pcb.priority = value;
+    p.pcb.runPriority = value;
+    (0, cpu_1.touch)(s, p, 'priority');
+    (0, kernelApi_1.emit)(s, 'KERNEL', 'CONFIG', `PID ${p.pid} priority ${old} -> ${value}`, { pid: p.pid, data: { priority: value } });
+    return true;
+}
+
+},
+"sim/process/program.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.freshRegisters = exports.REGS = exports.OP_HELP = exports.OPS = void 0;
+exports.decode = decode;
+exports.execute = execute;
+exports.OPS = ['LOAD', 'STORE', 'ADD', 'SUB', 'MOV', 'JMP', 'NOP', 'SYSCALL', 'HALT'];
+exports.OP_HELP = {
+    LOAD: 'LOAD rX, imm: put a constant in a register', STORE: 'STORE [addr], rX: write a register to memory (memory contents are not modelled)',
+    ADD: 'ADD rX, rY: rX = rX + rY (16-bit)', SUB: 'SUB rX, rY: rX = rX - rY (16-bit)', MOV: 'MOV rX, rY: copy a register',
+    JMP: 'JMP next: jump to the following instruction (keeps the burst deterministic)', NOP: 'NOP: do nothing for one tick',
+    SYSCALL: 'SYSCALL n: trap into the kernel; r3 receives the call number as a return value (kernel work is modelled by Claude 4)', HALT: 'HALT: end of program; the process terminates',
+};
+exports.REGS = ['r0', 'r1', 'r2', 'r3'];
+const hash = (pid, i) => {
+    let x = (Math.imul(pid, 2654435761) ^ Math.imul(i + 1, 40503)) >>> 0;
+    x = Math.imul(x ^ (x >>> 15), 2246822519) >>> 0;
+    return (x ^ (x >>> 13)) >>> 0;
+};
+function decode(pid, i, burst) {
+    if (i >= burst - 1)
+        return { op: 'HALT', text: 'HALT' };
+    const h = hash(pid, i), a = exports.REGS[h % 4], b = exports.REGS[(h >>> 3) % 4], imm = (h >>> 6) % 100;
+    if (i === 0)
+        return { op: 'LOAD', dst: 'r0', imm, text: `LOAD r0, ${imm}` };
+    switch (h % 10) {
+        case 0:
+        case 1: return { op: 'LOAD', dst: a, imm, text: `LOAD ${a}, ${imm}` };
+        case 2:
+        case 3: return { op: 'ADD', dst: a, src: b, text: `ADD ${a}, ${b}` };
+        case 4: return { op: 'SUB', dst: a, src: b, text: `SUB ${a}, ${b}` };
+        case 5: return { op: 'MOV', dst: a, src: b, text: `MOV ${a}, ${b}` };
+        case 6: return { op: 'STORE', src: a, imm: imm * 4, text: `STORE [${imm * 4}], ${a}` };
+        case 7: return { op: 'NOP', text: 'NOP' };
+        case 8: return { op: 'SYSCALL', imm: 1 + (imm % 4), text: `SYSCALL ${1 + (imm % 4)}` };
+        default: return { op: 'JMP', text: 'JMP next' };
+    }
+}
+/** Applies the instruction to the register file; returns the names of registers that changed value. */
+function execute(regs, d) {
+    const before = { ...regs }, M = 0xffff;
+    switch (d.op) {
+        case 'LOAD':
+            regs[d.dst] = d.imm;
+            break;
+        case 'ADD':
+            regs[d.dst] = (regs[d.dst] + regs[d.src]) & M;
+            break;
+        case 'SUB':
+            regs[d.dst] = (regs[d.dst] - regs[d.src]) & M;
+            break;
+        case 'MOV':
+            regs[d.dst] = regs[d.src];
+            break;
+        case 'SYSCALL':
+            regs.r3 = d.imm;
+            break;
+        default: break;
+    }
+    return Object.keys(regs).filter(k => regs[k] !== before[k]);
+}
+const freshRegisters = () => ({ r0: 0, r1: 0, r2: 0, r3: 0, sp: 0 });
+exports.freshRegisters = freshRegisters;
+
+},
+"sim/process/scenarios.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.EMPTY_CUSTOM = exports.PRESETS = void 0;
+const P = (name, arrival, burst, priority = 3, memPages = 2) => ({ name, arrival, burst, priority, memPages });
+exports.PRESETS = [
+    { id: 'multi', name: 'Multiprocess (FCFS)', description: 'Five processes with different arrival and burst times on two cores.', actions: [], hint: 'Try switching to SJF or SRTF while it runs.',
+        setup: { algorithm: 'FCFS', cores: 2, ctxOverhead: 1, processes: [P('P1', 0, 8), P('P2', 1, 4), P('P3', 2, 9), P('P4', 4, 5), P('P5', 6, 3)] } },
+    { id: 'heavy', name: 'Heavy CPU load', description: '24 seeded-random processes contend for 2 cores; watch the ready queue build up.', actions: [], hint: 'Add cores live and compare waiting time.',
+        setup: { algorithm: 'RR', quantum: 4, cores: 2, ctxOverhead: 1, processes: [], generate: { count: 24, burstMin: 8, burstMax: 24, arrivalSpread: 10, memMax: 2, prioMax: 5 } } },
+    { id: 'rr', name: 'Round Robin (quantum 3)', description: 'Four processes share one core; the quantum expires and forces repeated context switches.', actions: [], hint: 'Change the quantum to 1 or 8 and compare switch counts.',
+        setup: { algorithm: 'RR', quantum: 3, cores: 1, ctxOverhead: 1, processes: [P('P1', 0, 7), P('P2', 0, 5), P('P3', 0, 9), P('P4', 0, 4)] } },
+    { id: 'prio', name: 'Priority preemption', description: 'A long low-priority job is preempted when an urgent process arrives at t=4.', actions: [], hint: 'Switch to non-preemptive priority to see the difference.',
+        setup: { algorithm: 'PRIORITY_P', cores: 1, ctxOverhead: 1, processes: [P('Low', 0, 12, 5), P('Mid', 2, 5, 3), P('Urgent', 4, 4, 1)] } },
+    { id: 'multicore', name: 'Multicore comparison', description: 'Eight equal jobs on 4 cores. Change cores to 1, 2 or 8 and compare in the Performance Lab.', actions: [], hint: 'Use the Performance Lab comparison table.',
+        setup: { algorithm: 'FCFS', cores: 4, ctxOverhead: 1, processes: Array.from({ length: 8 }, (_, i) => P(`W${i + 1}`, 0, 6 + (i % 3) * 2, 3, 2)) } },
+    { id: 'starve', name: 'Starvation demo', description: 'Priority scheduling with a steady stream of urgent jobs starves the low-priority process.', actions: [], hint: 'Turn on aging (every 4 ticks) and watch it finally run.',
+        setup: { algorithm: 'PRIORITY_P', cores: 1, ctxOverhead: 0, aging: 0, processes: [P('Starved', 0, 5, 6, 1), ...Array.from({ length: 10 }, (_, i) => P(`Hot${i + 1}`, i * 3, 4, 1 + (i % 2), 1))] } },
+    { id: 'kill', name: 'Process termination', description: 'P2 is killed while RUNNING (t=5) and P3 while READY (t=7); watch memory release and rescheduling.', actions: [], hint: 'Click a frame to see its owner disappear.',
+        setup: { algorithm: 'RR', quantum: 3, cores: 1, ctxOverhead: 1, processes: [P('P1', 0, 9), P('P2', 0, 8, 3, 3), P('P3', 0, 7, 3, 4), P('P4', 0, 6)], script: [{ at: 5, op: 'terminate', target: 'P2' }, { at: 7, op: 'terminate', target: 'P3' }] } },
+    { id: 'suspend', name: 'Suspend and resume', description: 'P1 is suspended at t=3 and resumed at t=14; other work continues in the meantime.', actions: [], hint: 'Suspended time is counted separately from READY waiting time.',
+        setup: { algorithm: 'FCFS', cores: 1, ctxOverhead: 1, processes: [P('P1', 0, 8), P('P2', 0, 5), P('P3', 1, 4)], script: [{ at: 3, op: 'suspend', target: 'P1' }, { at: 14, op: 'resume', target: 'P1' }] } },
+    { id: 'idle', name: 'CPU idle demonstration', description: 'Nothing runs until t=6: both cores idle, then short jobs arrive and the cores go idle again.', actions: [], hint: 'Watch CORE_IDLE events and the grey Gantt gaps.',
+        setup: { algorithm: 'FCFS', cores: 2, ctxOverhead: 1, processes: [P('Late1', 6, 4), P('Late2', 7, 3), P('Late3', 20, 3)] } },
+    { id: 'io', name: 'Blocking (I/O wait)', description: 'P1 blocks for 5 ticks at t=3; blocked time is separate from ready-queue waiting.', actions: [], hint: 'Minimal hook: Claude 4 will drive real device completion.',
+        setup: { algorithm: 'RR', quantum: 4, cores: 1, ctxOverhead: 0, processes: [P('P1', 0, 9), P('P2', 0, 6), P('P3', 2, 5)], script: [{ at: 3, op: 'block', target: 'P1', value: 5 }] } },
+];
+exports.EMPTY_CUSTOM = [P('A', 0, 6), P('B', 1, 4, 2), P('C', 2, 8, 4)];
+
+},
+"sim/process/scheduler.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.MLFQ_LEVELS = exports.algoName = exports.ALGORITHMS = void 0;
+exports.effPriority = effPriority;
+exports.sortKey = sortKey;
+exports.orderedReady = orderedReady;
+exports.quantumFor = quantumFor;
+exports.whyPicked = whyPicked;
+exports.dispatchTo = dispatchTo;
+exports.preempt = preempt;
+exports.schedule = schedule;
+exports.sample = sample;
+exports.setAlgorithm = setAlgorithm;
+exports.setQuantum = setQuantum;
+exports.setCtxOverhead = setCtxOverhead;
+exports.setAging = setAging;
+exports.setCoreCount = setCoreCount;
+exports.forceSwitch = forceSwitch;
+const kernelApi_1 = require("../kernelApi");
+const cpu_1 = require("./cpu");
+const processApi_1 = require("./processApi");
+exports.ALGORITHMS = [
+    { id: 'FCFS', name: 'FCFS', preemptive: false, rule: 'First come, first served: earliest entry into the ready queue runs first.' },
+    { id: 'SJF', name: 'SJF', preemptive: false, rule: 'Shortest job first: smallest total CPU burst runs next; never interrupts a running process.' },
+    { id: 'SRTF', name: 'SRTF', preemptive: true, rule: 'Shortest remaining time first: preempts when a ready process has less work left than the running one.' },
+    { id: 'PRIORITY_NP', name: 'Priority (non-preemptive)', preemptive: false, rule: 'Most urgent priority (lowest number) runs next; a running process is never interrupted.' },
+    { id: 'PRIORITY_P', name: 'Priority (preemptive)', preemptive: true, rule: 'Most urgent priority runs; a more urgent arrival preempts immediately.' },
+    { id: 'RR', name: 'Round Robin', preemptive: true, rule: 'FIFO queue; each process runs at most one time quantum, then goes to the tail.' },
+    { id: 'MLQ', name: 'Multilevel Queue', preemptive: true, rule: 'Fixed queues by priority: Q0 (1-2) RR q, Q1 (3-4) RR 2q, Q2 (5+) FCFS. Higher queue always wins.' },
+    { id: 'MLFQ', name: 'Multilevel Feedback', preemptive: true, rule: 'Three levels (RR q, 2q, 4q). New processes start at level 0; using a full quantum demotes a process.' },
+];
+const algoName = (a) => exports.ALGORITHMS.find(x => x.id === a).name;
+exports.algoName = algoName;
+exports.MLFQ_LEVELS = 3;
+const mlqLevel = (p) => (p.pcb.priority <= 2 ? 0 : p.pcb.priority <= 4 ? 1 : 2);
+const level = (s, p) => (s.sched.algorithm === 'MLFQ' ? p.pcb.level : mlqLevel(p));
+/** Priority used for ordering a READY process, after optional aging. Lower = more urgent. */
+function effPriority(s, p) {
+    const a = s.sched.aging;
+    if (!a || p.pcb.state !== 'READY' || p.pcb.readySince < 0)
+        return p.pcb.priority;
+    return Math.max(1, p.pcb.priority - Math.floor((s.clock.tick - p.pcb.readySince) / a));
+}
+/** Sort key (lexicographic, ascending = picked first) for a READY process under the current algorithm. */
+function sortKey(s, p) {
+    const { arrival, pid } = { arrival: p.pcb.arrival, pid: p.pid };
+    switch (s.sched.algorithm) {
+        case 'SJF': return [p.pcb.burst, arrival, pid];
+        case 'SRTF': return [p.pcb.burstRemaining, arrival, pid];
+        case 'PRIORITY_NP':
+        case 'PRIORITY_P': return [effPriority(s, p), arrival, pid];
+        case 'MLQ':
+        case 'MLFQ': return [level(s, p), p.pcb.readySeq, pid];
+        default: return [p.pcb.readySeq, pid];
+    }
+}
+const cmp = (a, b) => { for (let i = 0; i < a.length; i++)
+    if (a[i] !== b[i])
+        return a[i] - b[i]; return 0; };
+const readyProcs = (s) => s.sched.ready.map(pid => (0, kernelApi_1.findProc)(s, pid)).filter(p => p && p.pcb.state === 'READY');
+/** Ready queue in the order the scheduler would pick from it. */
+function orderedReady(s) { return readyProcs(s).sort((a, b) => cmp(sortKey(s, a), sortKey(s, b))); }
+function quantumFor(s, p) {
+    const q = s.sched.quantum;
+    switch (s.sched.algorithm) {
+        case 'RR': return q;
+        case 'MLQ': {
+            const l = mlqLevel(p);
+            return l === 0 ? q : l === 1 ? q * 2 : Infinity;
+        }
+        case 'MLFQ': return q * 2 ** p.pcb.level;
+        default: return Infinity;
+    }
+}
+/** Why is `p` the pick? Phrased with the real rule and real numbers. */
+function whyPicked(s, p, pool) {
+    const n = pool.length;
+    if (n <= 1)
+        return `PID ${p.pid} was the only eligible process.`;
+    switch (s.sched.algorithm) {
+        case 'FCFS': return `FCFS: PID ${p.pid} entered the ready queue first (${n} waiting).`;
+        case 'SJF': return `SJF: PID ${p.pid} has the shortest total burst (${p.pcb.burst}) of ${n} ready.`;
+        case 'SRTF': return `SRTF: PID ${p.pid} has the shortest remaining time (${p.pcb.burstRemaining}) of ${n} ready.`;
+        case 'PRIORITY_NP':
+        case 'PRIORITY_P': {
+            const e = effPriority(s, p);
+            return `Priority: PID ${p.pid} is the most urgent (priority ${e}${e !== p.pcb.priority ? `, aged from ${p.pcb.priority}` : ''}) of ${n} ready.`;
+        }
+        case 'RR': return `Round Robin: PID ${p.pid} is at the head of the FIFO queue (${n} waiting).`;
+        case 'MLQ': return `MLQ: queue Q${mlqLevel(p)} is the highest non-empty queue; PID ${p.pid} is first in it.`;
+        case 'MLFQ': return `MLFQ: level ${p.pcb.level} is the highest non-empty level; PID ${p.pid} is first in it.`;
+    }
+}
+function logDecision(s, d) { s.sched.decisions.push(d); if (s.sched.decisions.length > 24)
+    s.sched.decisions.shift(); }
+const takeFromReady = (s, pid) => { s.sched.ready = s.sched.ready.filter(x => x !== pid); };
+/** Loads `p` onto `core`: RESTORE half of the context switch, then READY -> RUNNING. */
+function dispatchTo(s, core, p, why, ctxReason) {
+    // ctxReason may be refined below from the context that was just saved on this core
+    const pool = readyProcs(s), queue = pool.map(x => x.pid);
+    takeFromReady(s, p.pid);
+    const switching = core.lastPid !== p.pid, overhead = switching ? s.sched.ctxOverhead : 0;
+    (0, kernelApi_1.emit)(s, 'SCHEDULER', 'DISPATCH', `Scheduler selects PID ${p.pid} for core ${core.id}`, { pid: p.pid, data: { core: core.id, algo: s.sched.algorithm, reason: why } });
+    logDecision(s, { tick: s.clock.tick, core: core.id, pid: p.pid, algo: s.sched.algorithm, reason: why, queue });
+    const savedRegs = { ...p.pcb.registers };
+    core.regs = { ...savedRegs };
+    core.runningPid = p.pid;
+    core.sliceUsed = 0;
+    core.utilization = 1;
+    core.phase = overhead > 0 ? 'SWITCH' : 'RUN';
+    core.ctxLeft = overhead;
+    core.ir = overhead > 0 ? 'context switch' : '';
+    core.changed = [];
+    p.pcb.runPriority = effPriority(s, p);
+    p.pcb.core = core.id;
+    p.pcb.lastCore = core.id;
+    p.pcb.switchIns++;
+    (0, cpu_1.touch)(s, p, 'core');
+    (0, cpu_1.touch)(s, p, 'registers');
+    if (p.pcb.firstRun < 0)
+        p.pcb.firstRun = s.clock.tick;
+    (0, kernelApi_1.setProcState)(s, p, 'RUNNING', 'CPU', `PID ${p.pid} READY -> RUNNING on core ${core.id}`, { core: core.id, reason: why });
+    (0, cpu_1.touch)(s, p, 'state');
+    if (switching) {
+        core.ctxCount++;
+        const from = core.lastPid ?? -1, id = s.sched.nextSwitchId++, prev = from >= 0 ? (0, kernelApi_1.findProc)(s, from) : undefined;
+        if (prev?.pcb.saved && prev.pcb.saved.tick === s.clock.tick && prev.pcb.saved.core === core.id && ctxReason === 'core became free')
+            ctxReason = prev.pcb.saved.reason;
+        (0, kernelApi_1.emit)(s, 'CPU', 'CTX_SWITCH', `Core ${core.id}: context ${from < 0 ? 'idle' : `PID ${from}`} -> PID ${p.pid} (${overhead} tick${overhead === 1 ? '' : 's'} overhead)`, { data: { core: core.id, from, to: p.pid, overhead, reason: ctxReason, pc: p.pcb.pc } });
+        s.sched.switches.push({ id, tick: s.clock.tick, core: core.id, from, to: p.pid, reason: ctxReason, overhead, savedPc: from >= 0 ? ((0, kernelApi_1.findProc)(s, from)?.pcb.saved?.pc ?? 0) : 0,
+            restoredPc: p.pcb.pc, saved: from >= 0 ? { ...((0, kernelApi_1.findProc)(s, from)?.pcb.registers ?? {}) } : {}, restored: savedRegs });
+        if (s.sched.switches.length > 24)
+            s.sched.switches.shift();
+    }
+    (0, kernelApi_1.emit)(s, 'CPU', 'EXEC', `Core ${core.id} executing PID ${p.pid} (burst ${p.pcb.burstRemaining})`, { pid: p.pid, data: { core: core.id } });
+}
+/** SAVE half of a switch: running process returns to the ready queue. */
+function preempt(s, core, p, reason) {
+    (0, kernelApi_1.emit)(s, 'SCHEDULER', 'PREEMPT', `PID ${p.pid} preempted on core ${core.id}: ${reason}`, { pid: p.pid, data: { core: core.id, reason } });
+    (0, cpu_1.saveContext)(s, core, p, reason);
+    p.pcb.preemptions++;
+    (0, kernelApi_1.setProcState)(s, p, 'READY', 'SCHEDULER', `PID ${p.pid} RUNNING -> READY (${reason})`, { core: core.id, reason });
+    (0, cpu_1.touch)(s, p, 'state');
+    (0, processApi_1.enqueue)(s, p);
+}
+function better(s, cand, run) {
+    switch (s.sched.algorithm) {
+        case 'SRTF': return cand.pcb.burstRemaining < run.pcb.burstRemaining ? `SRTF: PID ${cand.pid} needs ${cand.pcb.burstRemaining} < PID ${run.pid}'s ${run.pcb.burstRemaining} remaining` : null;
+        case 'PRIORITY_P': {
+            const e = effPriority(s, cand);
+            return e < run.pcb.runPriority ? `higher priority: PID ${cand.pid} (${e}) beats PID ${run.pid} (${run.pcb.runPriority})` : null;
+        }
+        case 'MLQ':
+        case 'MLFQ': return level(s, cand) < level(s, run) ? `higher queue: PID ${cand.pid} is in Q${level(s, cand)}, PID ${run.pid} in Q${level(s, run)}` : null;
+        default: return null;
+    }
+}
+const runKey = (s, p) => s.sched.algorithm === 'SRTF' ? p.pcb.burstRemaining : s.sched.algorithm === 'PRIORITY_P' ? p.pcb.runPriority : level(s, p);
+/** Make all scheduling decisions for the current tick. Idempotent: calling it twice in a tick changes nothing the second time. */
+function schedule(s) {
+    s.sched.ready = s.sched.ready.filter(pid => (0, kernelApi_1.findProc)(s, pid)?.pcb.state === 'READY');
+    const algo = s.sched.algorithm;
+    // 1) quantum expiry (RR / MLQ / MLFQ)
+    for (const core of s.cores) {
+        const p = core.phase === 'RUN' && core.runningPid !== null ? (0, kernelApi_1.findProc)(s, core.runningPid) : undefined;
+        if (!p || core.sliceUsed < quantumFor(s, p))
+            continue;
+        const others = readyProcs(s);
+        if (algo === 'MLFQ' && p.pcb.level < exports.MLFQ_LEVELS - 1) {
+            p.pcb.level++;
+            (0, cpu_1.touch)(s, p, 'level');
+        }
+        const expire = others.length > 0 && (algo === 'RR' || (algo === 'MLQ' ? Math.min(...others.map(o => mlqLevel(o))) <= mlqLevel(p) : Math.min(...others.map(o => o.pcb.level)) <= p.pcb.level));
+        if (expire)
+            preempt(s, core, p, `time quantum expired after ${core.sliceUsed} tick${core.sliceUsed === 1 ? '' : 's'}`);
+        else
+            core.sliceUsed = 0;
+    }
+    // 2) fill idle cores in ascending core id
+    for (const core of s.cores) {
+        if (core.phase !== 'IDLE' || core.runningPid !== null)
+            continue;
+        const pool = orderedReady(s);
+        if (!pool.length)
+            break;
+        dispatchTo(s, core, pool[0], whyPicked(s, pool[0], pool), core.lastPid === null ? 'core was idle' : 'core became free');
+    }
+    // 3) preemption by policy: the best waiting process may displace the worst running one
+    if (exports.ALGORITHMS.find(a => a.id === algo).preemptive && algo !== 'RR') {
+        for (let guard = 0; guard < s.cores.length; guard++) {
+            const pool = orderedReady(s);
+            if (!pool.length)
+                break;
+            const best = pool[0];
+            let victim, vp, why = null;
+            for (const c of s.cores) {
+                const rp = c.phase === 'RUN' && c.runningPid !== null ? (0, kernelApi_1.findProc)(s, c.runningPid) : undefined;
+                if (!rp || !better(s, best, rp))
+                    continue;
+                if (!vp || runKey(s, rp) >= runKey(s, vp)) {
+                    victim = c;
+                    vp = rp;
+                }
+            }
+            if (!victim || !vp)
+                break;
+            why = better(s, best, vp);
+            preempt(s, victim, vp, why);
+            dispatchTo(s, victim, best, whyPicked(s, best, pool) + ` Preempted PID ${vp.pid}.`, `preemption (${why})`);
+        }
+    }
+    // 4) report idle cores once per idle period
+    for (const c of s.cores) {
+        if (c.phase !== 'IDLE' || (s.clock.tick === 0 && c.lastPid === null))
+            continue;
+        let last;
+        for (let i = s.events.length - 1; i >= 0; i--)
+            if (s.events[i].data?.core === c.id) {
+                last = s.events[i];
+                break;
+            }
+        if (last?.kind === 'CORE_IDLE')
+            continue;
+        const blocked = s.processes.filter(p => p.pcb.state === 'WAITING').length;
+        (0, kernelApi_1.emit)(s, 'SCHEDULER', 'CORE_IDLE', `Core ${c.id} is idle: no eligible process in the ready queue${blocked ? ` (${blocked} blocked or suspended)` : ''}`, { data: { core: c.id } });
+    }
+}
+function sample(s) {
+    s.history.push({ t: s.clock.tick, util: s.cores.length ? s.sched.unitBusy / s.cores.length : 0, queue: s.sched.ready.length, done: s.processes.filter(p => p.pcb.exit === 'completed').length,
+        ctx: s.cores.reduce((a, c) => a + c.ctxCount, 0), running: s.cores.filter(c => c.runningPid !== null).length, blocked: s.processes.filter(p => p.pcb.state === 'WAITING').length });
+    if (s.history.length > 240)
+        s.history.shift();
+}
+// ---- configuration (all apply immediately; the ready queue is a flat list so no state needs migrating) ----
+function setAlgorithm(s, a) {
+    if (!a || !exports.ALGORITHMS.some(x => x.id === a))
+        return (0, processApi_1.reject)(s, 'Unknown scheduling algorithm');
+    const old = s.sched.algorithm;
+    s.sched.algorithm = a;
+    for (const p of s.processes)
+        if (p.pcb.state !== 'TERMINATED') {
+            p.pcb.level = 0;
+        }
+    for (const c of s.cores)
+        c.sliceUsed = 0;
+    (0, kernelApi_1.emit)(s, 'SCHEDULER', 'CONFIG', `Scheduling algorithm ${(0, exports.algoName)(old)} -> ${(0, exports.algoName)(a)} (applies to the next decision; running processes keep their cores)`, { data: { algorithm: a } });
+    return true;
+}
+function setQuantum(s, q) {
+    if (q === undefined || !Number.isInteger(q) || q < 1 || q > 20)
+        return (0, processApi_1.reject)(s, 'Time quantum must be a whole number from 1 to 20');
+    s.sched.quantum = q;
+    (0, kernelApi_1.emit)(s, 'SCHEDULER', 'CONFIG', `Time quantum set to ${q} tick${q === 1 ? '' : 's'}`, { data: { quantum: q } });
+    return true;
+}
+function setCtxOverhead(s, n) {
+    if (n === undefined || !Number.isInteger(n) || n < 0 || n > 5)
+        return (0, processApi_1.reject)(s, 'Context-switch overhead must be 0 to 5 ticks');
+    s.sched.ctxOverhead = n;
+    (0, kernelApi_1.emit)(s, 'SCHEDULER', 'CONFIG', `Context-switch overhead set to ${n} tick${n === 1 ? '' : 's'}`, { data: { overhead: n } });
+    return true;
+}
+function setAging(s, n) {
+    if (n === undefined || !Number.isInteger(n) || n < 0 || n > 50)
+        return (0, processApi_1.reject)(s, 'Aging interval must be 0 (off) to 50 ticks');
+    s.sched.aging = n;
+    (0, kernelApi_1.emit)(s, 'SCHEDULER', 'CONFIG', n ? `Priority aging on: +1 urgency every ${n} ticks in READY` : 'Priority aging off', { data: { aging: n } });
+    return true;
+}
+function setCoreCount(s, n) {
+    if (n === undefined || !Number.isInteger(n) || n < 1 || n > 8)
+        return (0, processApi_1.reject)(s, 'Core count must be 1 to 8');
+    if (n === s.cores.length)
+        return true;
+    const old = s.cores.length;
+    if (n > old)
+        for (let i = old; i < n; i++)
+            s.cores.push((0, cpu_1.newCore)(i));
+    else {
+        for (const c of s.cores.slice(n)) {
+            const p = c.runningPid !== null ? (0, kernelApi_1.findProc)(s, c.runningPid) : undefined;
+            if (p)
+                preempt(s, c, p, `core ${c.id} taken offline`);
+        }
+        s.cores.splice(n);
+    }
+    (0, kernelApi_1.emit)(s, 'SCHEDULER', 'CONFIG', `CPU cores ${old} -> ${n}`, { data: { cores: n } });
+    return true;
+}
+/** Manual CONTEXT_SWITCH: preempt the process on `core` (default: lowest busy core) and let the policy choose again. */
+function forceSwitch(s, core) {
+    const c = core !== undefined ? s.cores[core] : s.cores.find(x => x.phase === 'RUN');
+    const p = c && c.phase === 'RUN' && c.runningPid !== null ? (0, kernelApi_1.findProc)(s, c.runningPid) : undefined;
+    if (!c || !p)
+        return (0, processApi_1.reject)(s, 'No process is executing on that core, so there is no context to switch away from');
+    if (!readyProcs(s).length)
+        return (0, processApi_1.reject)(s, `Nothing else is READY: switching PID ${p.pid} out would just reload it`);
+    preempt(s, c, p, 'context switch requested by user');
+    const pool = orderedReady(s);
+    dispatchTo(s, c, pool[0], whyPicked(s, pool[0], pool), 'requested by user');
+    return true;
+}
+
+},
+"sim/process/workload.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.loadWorkload = loadWorkload;
+exports.admitDue = admitDue;
+const kernelApi_1 = require("../kernelApi");
+const processApi_1 = require("./processApi");
+const scheduler_1 = require("./scheduler");
+function loadWorkload(s, w) {
+    if (w.cores !== undefined)
+        (0, scheduler_1.setCoreCount)(s, w.cores);
+    if (w.algorithm)
+        (0, scheduler_1.setAlgorithm)(s, w.algorithm);
+    if (w.quantum !== undefined)
+        (0, scheduler_1.setQuantum)(s, w.quantum);
+    if (w.ctxOverhead !== undefined)
+        (0, scheduler_1.setCtxOverhead)(s, w.ctxOverhead);
+    if (w.aging !== undefined)
+        (0, scheduler_1.setAging)(s, w.aging);
+    const t = s.clock.tick;
+    for (const p of w.processes)
+        s.arrivals.push({ at: t + p.arrival, spec: { name: p.name, burst: p.burst, priority: p.priority, memPages: p.memPages } });
+    if (w.generate) {
+        const g = w.generate;
+        for (let i = 0; i < g.count; i++) {
+            const at = t + Math.floor((0, kernelApi_1.rand)(s) * (g.arrivalSpread + 1)), burst = g.burstMin + Math.floor((0, kernelApi_1.rand)(s) * (g.burstMax - g.burstMin + 1));
+            s.arrivals.push({ at, spec: { name: `J${i + 1}`, burst, priority: 1 + Math.floor((0, kernelApi_1.rand)(s) * g.prioMax), memPages: 1 + Math.floor((0, kernelApi_1.rand)(s) * g.memMax) } });
+        }
+    }
+    for (const st of w.script ?? [])
+        s.script.push({ ...st, at: t + st.at });
+    const stable = (a) => a.map((x, i) => [x, i]).sort((x, y) => x[0].at - y[0].at || x[1] - y[1]).map(x => x[0]);
+    s.arrivals = stable(s.arrivals);
+    s.script = stable(s.script);
+    (0, kernelApi_1.emit)(s, 'KERNEL', 'CONFIG', `Workload loaded: ${s.arrivals.length} process arrival${s.arrivals.length === 1 ? '' : 's'}, ${s.script.length} scripted step${s.script.length === 1 ? '' : 's'}`);
+}
+function runStep(s, st) {
+    const target = st.target !== undefined ? (0, processApi_1.byName)(s, st.target) : undefined;
+    const needs = () => { if (!target) {
+        (0, processApi_1.reject)(s, `Scripted step '${st.op}' found no live process named ${st.target}`);
+        return false;
+    } return true; };
+    switch (st.op) {
+        case 'terminate':
+            if (needs())
+                (0, processApi_1.terminateProcess)(s, target.pid);
+            break;
+        case 'suspend':
+            if (needs())
+                (0, processApi_1.suspendProcess)(s, target.pid);
+            break;
+        case 'resume':
+            if (needs())
+                (0, processApi_1.resumeProcess)(s, target.pid);
+            break;
+        case 'block':
+            if (needs())
+                (0, processApi_1.blockProcess)(s, target.pid, 'IO', Number(st.value ?? 4));
+            break;
+        case 'algorithm':
+            (0, scheduler_1.setAlgorithm)(s, st.value);
+            break;
+        case 'quantum':
+            (0, scheduler_1.setQuantum)(s, Number(st.value));
+            break;
+        case 'cores':
+            (0, scheduler_1.setCoreCount)(s, Number(st.value));
+            break;
+        case 'spawn':
+            if (st.spec)
+                (0, processApi_1.spawnProcess)(s, st.spec);
+            break;
+    }
+}
+/** Wake-ups, scripted steps and arrivals that are due at the current tick. Idempotent. */
+function admitDue(s) {
+    (0, processApi_1.wakeDue)(s);
+    const t = s.clock.tick;
+    while (s.script.length && s.script[0].at <= t)
+        runStep(s, s.script.shift());
+    while (s.arrivals.length && s.arrivals[0].at <= t) {
+        const a = s.arrivals.shift();
+        (0, processApi_1.spawnProcess)(s, a.spec);
+    }
+}
+
+},
+"sim/systemTypes.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.newExtra = newExtra;
+function newExtra() { return { power: 'ON', bootStage: 6, bootAt: 0, bootHistory: [], traceInstructions: false, pages: [], tlb: [], tlbHits: 0, tlbMisses: 0, accesses: 0, faults: 0, evictions: 0, writebacks: 0, policy: 'LRU', hand: 0, lastTranslation: null, jobs: [], jobId: 1, ioDone: 0, interrupts: 0, lastInterrupt: '—', mode: 'USER', kernelUntil: 0, files: [], disk: Array(48).fill(null), diskHead: 0, diskMoves: 0, diskHistory: [0], deadlocked: [], memoryHistory: [], sync: { counter: 0, reads: [0, 0], stage: 0, locked: false, expected: 2, active: false, result: 'Idle' } }; }
+
+},
+"sim/types.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+
+},
+"web/main.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const engine_1 = require("../sim/engine");
+const scheduler_1 = require("../sim/process/scheduler");
+const program_1 = require("../sim/process/program");
+const metrics_1 = require("../sim/metrics");
+const compare_1 = require("../sim/compare");
+const system_1 = require("../sim/modules/system");
+const labs_1 = require("../sim/labs");
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? '—').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const palette = ['#a99aff', '#43d9e8', '#a3e868', '#ff9c65', '#f47eb7', '#68a4ff', '#f5d76e', '#d5a5ff'];
+const color = (p) => palette[((p - 100) % palette.length + palette.length) % palette.length];
+const fmt = (n) => Number.isFinite(n) ? n.toFixed(1) : '—';
+let s = (0, engine_1.setRunning)((0, engine_1.dispatch)((0, engine_1.dispatch)((0, engine_1.createInitialState)(42, 4), 'SET_TRACE', { value: 1 }), 'RUN_MULTIPLE', { count: 6 }), true), view = 'overview', selected = null, focus = { kind: 'system', id: '' }, speed = 1, filter = 'ALL', procFilter = 'ALL', logFilter = 'ALL', eventId = -1, notice = '', history = [];
+let timer;
+let lab = 'pages', labStep = 0, labResult = null, labInput = { refs: '7,0,1,2,0,3,0,4,2,3,0,3,2', frames: 3, policy: 'LRU', blocks: '100,500,200,300,600', requests: '212,417,112,426', available: '3,3,2', alloc: '0,1,0;2,0,0;3,0,2;2,1,1;0,0,2', max: '7,5,3;3,2,2;9,0,2;2,2,2;4,3,3', disk: '98,183,37,122,14,124,65,67', head: 53, segments: '0,2048;4096,1024;8192,4096;16384,2048', segment: 1, offset: 128 };
+const icons = { overview: '◈', cpu: '▥', memory: '▦', resources: '⌘', hardware: '⊞', labs: '∿' };
+const views = [['overview', 'System'], ['cpu', 'CPU & processes'], ['memory', 'Memory'], ['resources', 'Resources'], ['hardware', 'Hardware & I/O'], ['labs', 'Experiments']];
+const stateColor = { NEW: '#69a8ff', READY: '#f6c968', RUNNING: '#76e6a1', WAITING: '#fa8091', TERMINATED: '#8290a9' };
+const active = () => s.processes.filter(p => p.pcb.state !== 'TERMINATED');
+const proc = () => s.processes.find(p => p.pid === selected);
+const resident = () => s.memory.frames.filter(x => x !== null).length;
+function btn(label, action, cls = '', title = '') { return `<button class="${cls}" data-do="${esc(action)}" ${title ? `title="${esc(title)}"` : ''}>${label}</button>`; }
+function select(id, items, value) { return `<select id="${id}" aria-label="${id}">${items.map(([v, l]) => `<option value="${esc(v)}" ${v === value ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`; }
+function field(id, label, value, type = 'number', min = 0, max = 99) { return `<label class="field">${label}<input id="${id}" type="${type}" value="${esc(value)}" ${type === 'number' ? `min="${min}" max="${max}"` : ''}></label>`; }
+function panel(title, body, right = '', cls = '') { return `<section class="panel ${cls}"><header><h2>${title}</h2><span>${right}</span></header><div class="panelbody">${body}</div></section>`; }
+function token(pid, label) { const p = s.processes.find(x => x.pid === pid); return `<button class="token ${selected === pid ? 'chosen' : ''}" style="--p:${color(pid)}" data-do="pid:${pid}" title="${esc(p?.name ?? 'Process')} · P${pid}"><i></i>${esc(label ?? 'P' + pid)}</button>`; }
+function bar(n, c = 'var(--cyan)') { return `<div class="bar"><b style="width:${Math.max(0, Math.min(100, n))}%;background:${c}"></b></div>`; }
+function spark(values, max = 1, c = 'var(--cyan)') { const a = values.slice(-48); const pts = a.map((v, i) => `${i * 120 / Math.max(1, a.length - 1)},${28 - 25 * Math.min(1, v / Math.max(1e-9, max))}`).join(' '); return `<svg viewBox="0 0 120 30" preserveAspectRatio="none" class="spark"><path d="M0 28H120" stroke="var(--line)"/><polyline points="${pts || '0,28 120,28'}" fill="none" stroke="${c}" stroke-width="1.7" vector-effect="non-scaling-stroke"/></svg>`; }
+function shell() { $('app').innerHTML = `<header class="top"><div class="brand"><div class="mark"><svg viewBox="0 0 44 44"><path d="M3 23h9l6-14 8 26 5-12h10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><div><strong>KERNEL<span>PULSE</span></strong><small>OS / LIVE SIMULATION LAB</small></div></div><div id="topmetrics" class="topmetrics"></div><div class="transport"><button id="run" data-do="run" class="primary">▶ Run</button>${btn('↦ Step', 'step')}${btn('↶ Back', 'back')} ${select('speed', [['0.5', '0.5×'], ['1', '1×'], ['2', '2×'], ['4', '4×'], ['8', '8×']], String(speed))}${btn('⟲ Reset', 'reset')}${btn('⛶', 'fullscreen', '', 'Fullscreen')}</div></header><div class="nav"><div class="tabs">${views.map(([v, t]) => btn(`${icons[v]} <span>${t}</span>`, `view:${v}`, v === view ? 'current' : '')).join('')}</div><div class="navright"><span class="dot"></span> LOCAL / NO SERVER <button data-do="help" title="Help">?</button></div></div><div class="workspace"><aside id="actions" class="sidebar"></aside><main id="main" tabindex="-1"></main><aside id="inspector" class="inspector"></aside></div><footer><span id="statusline"></span><span>SPACE run/pause · N new process · S step · R reset</span></footer><dialog id="dialog"></dialog>`; renderActions(); render(); }
+function renderActions() { $('actions').innerHTML = `<div class="asidehead"><small>01 / CONTROL</small><h2>Trigger an event</h2><p>One action. A whole system reacts.</p></div><div class="actiongroup"><h3>POWER & LOAD</h3>${btn('⏻ <span>Boot / restart</span>', 'boot', 'action')}${btn('◉ <span>Start process</span>', 'start', 'action major')}${btn('▦ <span>Multiple processes</span>', 'multi', 'action')}${btn('↯ <span>Heavy CPU load</span>', 'heavy', 'action')}${btn('⇄ <span>Context switch</span>', 'switch', 'action')}</div><div class="actiongroup"><h3>MEMORY & LOCKS</h3>${btn('▤ <span>Memory pressure</span>', 'pressure', 'action')}${btn('↳ <span>Page fault</span>', 'fault', 'action')}${btn('⌘ <span>Create deadlock</span>', 'deadlock', 'action danger')}${btn('⊘ <span>Resolve deadlock</span>', 'resolve', 'action')}</div><div class="actiongroup"><h3>KERNEL & HARDWARE</h3>${btn('⇥ <span>System call</span>', 'syscall', 'action')}${btn('⇆ <span>I/O request</span>', 'io', 'action')}${btn('ϟ <span>Hardware interrupt</span>', 'irq', 'action')}${btn('⏼ <span>Shut down</span>', 'shutdown', 'action')}</div><div class="actiongroup presets"><h3>LOAD A SCENARIO</h3>${select('preset', engine_1.SCENARIOS.map(x => [x.id, x.name]), 'rr')}${btn('▶ Load preset', 'preset', 'wide')}${btn('＋ Custom workload', 'custom', 'wide')}</div><div class="asidefoot"><span class="dot"></span> deterministic virtual clock</div>`; }
+function metrics() { const m = (0, metrics_1.computeMetrics)(s); $('topmetrics').innerHTML = `<div class="metric"><small>POWER</small><b class="${s.ext.power === 'ON' ? 'green' : s.ext.power === 'OFF' ? 'red' : 'yellow'}">${s.ext.power}</b></div><div class="metric"><small>CLOCK</small><b>t${String(s.clock.tick).padStart(3, '0')}</b></div><div class="metric"><small>CPU NOW</small><b>${Math.round(s.cores.filter(c => c.runningPid !== null).length / s.cores.length * 100)}<em>%</em></b></div><div class="metric"><small>RAM</small><b>${resident()}<em>/${s.memory.totalFrames}</em></b></div><div class="metric"><small>READY</small><b>${s.sched.ready.length}</b></div><div class="metric"><small>FAULTS</small><b>${s.ext.faults}</b></div><div class="metric"><small>LOCK</small><b class="${s.ext.deadlocked.length ? 'red' : 'green'}">${s.ext.deadlocked.length ? 'DEADLOCK' : 'CLEAR'}</b></div>`; $('run').innerHTML = s.clock.running ? 'Ⅱ Pause' : '▶ Run'; $('statusline').innerHTML = `<span class="dot ${s.clock.running ? 'live' : ''}"></span> ${s.clock.running ? 'RUNNING' : 'PAUSED'} · ${esc(notice || s.events.at(-1)?.message || 'Ready')} · ${m.completed} completed`; $('statusline').title = notice || s.events.at(-1)?.message || ''; }
+function render() { metrics(); const main = $('main'); const oldScroll = main.scrollTop; const log = document.querySelector('.eventlist'); const logScroll = log?.scrollTop ?? 0; main.innerHTML = view === 'overview' ? overview() : view === 'cpu' ? cpuView() : view === 'memory' ? memoryView() : view === 'resources' ? resourcesView() : view === 'hardware' ? hardwareView() : labView(); main.scrollTop = oldScroll; const newLog = document.querySelector('.eventlist'); if (newLog)
+    newLog.scrollTop = logScroll; const insp = $('inspector'), insScroll = insp.scrollTop; insp.innerHTML = inspector(); insp.scrollTop = insScroll; document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('current', b.dataset.do === `view:${view}`)); }
+function heading(kicker, title, desc) { return `<div class="viewhead"><div><small>${kicker}</small><h1>${title}</h1><p>${desc}</p></div><span class="livepill"><i class="dot ${s.clock.running ? 'live' : ''}"></i>${s.clock.running ? 'LIVE' : 'PAUSED'} / t${s.clock.tick}</span></div>`; }
+const nodes = [{ id: 'user', x: 24, y: 58, w: 126, h: 85, title: 'USER SPACE', sub: () => `${active().length} active apps`, c: '#43d9e8', symbol: '▧' }, { id: 'sys', x: 188, y: 58, w: 128, h: 85, title: 'SYSCALL', sub: () => s.ext.mode === 'KERNEL' ? 'trap active' : 'user → kernel', c: '#9f91ff', symbol: '⇥' }, { id: 'kernel', x: 355, y: 46, w: 153, h: 108, title: 'KERNEL', sub: () => `${s.ext.mode.toLowerCase()} mode`, c: '#a99aff', symbol: '◈' }, { id: 'pcb', x: 188, y: 207, w: 128, h: 83, title: 'PROCESS / PCB', sub: () => `${s.processes.length} records`, c: '#f5c86d', symbol: '▤' }, { id: 'sched', x: 355, y: 207, w: 153, h: 83, title: 'SCHEDULER', sub: () => `${s.sched.algorithm} · Q${s.sched.ready.length}`, c: '#f5c86d', symbol: '⇄' }, { id: 'cpu', x: 565, y: 52, w: 178, h: 106, title: 'CPU CORES', sub: () => `${s.cores.filter(c => c.runningPid !== null).length}/${s.cores.length} busy`, c: '#75e4a7', symbol: '▥' }, { id: 'mmu', x: 355, y: 345, w: 153, h: 75, title: 'MMU / TLB', sub: () => `${s.ext.tlbHits} hits · ${s.ext.faults} faults`, c: '#43d9e8', symbol: '⌗' }, { id: 'ram', x: 565, y: 207, w: 178, h: 100, title: 'PHYSICAL RAM', sub: () => `${resident()}/${s.memory.totalFrames} frames`, c: '#43d9e8', symbol: '▦' }, { id: 'locks', x: 24, y: 345, w: 126, h: 75, title: 'RESOURCES', sub: () => s.ext.deadlocked.length ? 'circular wait' : `${s.resources.filter(r => r.heldBy !== null).length} locks held`, c: '#f47e99', symbol: '⌘' }, { id: 'io', x: 188, y: 345, w: 128, h: 75, title: 'I/O MANAGER', sub: () => `${s.ext.jobs.length} requests`, c: '#ff9c65', symbol: '⇆' }, { id: 'disk', x: 565, y: 355, w: 178, h: 65, title: 'DISK / DEVICES', sub: () => `${s.ext.ioDone} completed`, c: '#ff9c65', symbol: '▱' }];
+const paths = [['user', 'sys', 'M150 100H188'], ['sys', 'kernel', 'M316 100H355'], ['kernel', 'pcb', 'M386 154V177H252V207'], ['pcb', 'sched', 'M316 248H355'], ['sched', 'cpu', 'M508 248H540V105H565'], ['kernel', 'sched', 'M433 154V207'], ['cpu', 'mmu', 'M653 158V180H535V382H508'], ['mmu', 'ram', 'M508 382H548V257H565'], ['kernel', 'io', 'M365 154V318H252V345'], ['io', 'disk', 'M316 400H565'], ['kernel', 'locks', 'M355 122H167V382H150'], ['ram', 'disk', 'M654 307V355'], ['locks', 'pcb', 'M87 345V248H188'], ['pcb', 'mmu', 'M252 290V308H433V345']];
+function topology() { const e = s.events.filter(e => e.tick >= s.clock.tick - 1); const hot = new Set(), hotPaths = new Set(); const eventRoute = (e) => { const k = e.kind; const path = (a, b) => { hot.add(a); hot.add(b); hotPaths.add(a + ':' + b); }; if (k === 'REQUEST')
+    path('user', 'sys');
+else if (e.subsystem === 'SYSCALL')
+    path('sys', 'kernel');
+else if (k === 'PID_ALLOC' || k === 'PCB_INIT')
+    path('kernel', 'pcb');
+else if (k === 'STATE') {
+    if (e.data?.to === 'READY')
+        path('pcb', 'sched');
+    else if (e.data?.to === 'RUNNING')
+        path('sched', 'cpu');
+    else if (e.data?.to === 'WAITING')
+        hot.add('pcb');
+    else
+        hot.add('pcb');
+}
+else if (k === 'DISPATCH' || k === 'CTX_SWITCH' || k === 'PREEMPT')
+    path('sched', 'cpu');
+else if (e.subsystem === 'CPU')
+    hot.add('cpu');
+else if (k === 'MEM_ALLOC' || k === 'MEM_FREE' || k === 'MEM_FAIL') {
+    path('pcb', 'mmu');
+    path('mmu', 'ram');
+}
+else if (e.subsystem === 'MEMORY') {
+    path('cpu', 'mmu');
+    path('mmu', 'ram');
+    if (['PAGE_FAULT', 'PAGE_IN', 'EVICT', 'WRITEBACK'].includes(k))
+        path('ram', 'disk');
+}
+else if (e.subsystem === 'IO' || e.subsystem === 'DISK') {
+    path('kernel', 'io');
+    path('io', 'disk');
+}
+else if (k.startsWith('RESOURCE') || k.startsWith('DEADLOCK')) {
+    path('kernel', 'locks');
+    path('locks', 'pcb');
+}
+else if (e.subsystem === 'SCHEDULER')
+    hot.add('sched');
+else if (k !== 'CLOCK')
+    hot.add('kernel'); }; e.forEach(eventRoute); const chosen = focus.kind === 'node' ? focus.id : ''; const selectedEvent = s.events.find(x => x.id === eventId); if (selectedEvent)
+    eventRoute(selectedEvent); return `<div class="topology ${s.clock.running ? 'moving' : ''}"><svg viewBox="0 0 770 452" role="img" aria-label="Interactive OS architecture map"><defs><pattern id="dotgrid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#303649"/></pattern><filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#69728c"/></marker></defs><rect width="770" height="452" fill="url(#dotgrid)" opacity=".45"/><text x="24" y="26" class="zone">01 · USER</text><text x="188" y="26" class="zone">02 · KERNEL SPACE</text><text x="565" y="26" class="zone">03 · HARDWARE</text><path d="M169 35V430M550 35V430" class="zoneLine"/>${paths.map(([a, b, d], i) => { const on = hotPaths.has(a + ':' + b) && s.ext.power === 'ON'; const c = nodes.find(n => n.id === b).c; return `<path d="${d}" id="edge${i}" fill="none" stroke="${on ? c : '#333d55'}" stroke-width="${on ? 2 : 1.3}" marker-end="url(#arr)" ${on ? 'class="hotedge"' : ''}/>${on && s.clock.running ? `<circle r="3.5" fill="${c}" filter="url(#glow)">${s.clock.running ? `<animateMotion dur="${(.56 + i % 3 * .07) / speed}s" repeatCount="indefinite" path="${d}"/>` : ''}</circle>` : ''}`; }).join('')}${nodes.map(n => { const on = hot.has(n.id) && s.ext.power === 'ON'; return `<g data-do="node:${n.id}" class="mapnode ${on ? 'hot' : ''} ${chosen === n.id ? 'picked' : ''}" tabindex="0" role="button" aria-label="Inspect ${n.title}" style="--node:${n.c}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="11" class="nodebox"/><circle cx="${n.x + 12}" cy="${n.y + 13}" r="3" fill="${on ? n.c : '#3d475c'}"/><text x="${n.x + 23}" y="${n.y + 17}" class="nodetitle">${n.title}</text><text x="${n.x + 12}" y="${n.y + 42}" fill="${n.c}" class="nodesymbol">${n.symbol}</text><text x="${n.x + 38}" y="${n.y + 40}" class="nodesub">${esc(n.sub())}</text>${n.id === 'cpu' ? s.cores.map((c, i) => `<rect x="${n.x + 12 + i * (154 / s.cores.length)}" y="${n.y + 61}" width="${154 / s.cores.length - 4}" height="27" rx="4" fill="${c.runningPid !== null ? color(c.runningPid) : '#293147'}" opacity="${c.runningPid !== null ? '.95' : '.5'}"/>`).join('') : n.id === 'ram' ? s.memory.frames.slice(0, 64).map((p, i) => `<rect x="${n.x + 12 + (i % 16) * 9.6}" y="${n.y + 56 + Math.floor(i / 16) * 7}" width="7" height="5" rx="1" fill="${p === null ? '#2c354d' : color(p)}"/>`).join('') : n.id === 'pcb' || n.id === 'user' || n.id === 'sched' ? active().filter(p => n.id !== 'sched' || p.pcb.state === 'READY').slice(0, 9).map((p, i) => `<circle cx="${n.x + 15 + i * 11}" cy="${n.y + 62}" r="4" fill="${color(p.pid)}"/>`).join('') : ''}</g>`; }).join('')}</svg>${s.ext.power !== 'ON' ? `<div class="poweroverlay"><b>${s.ext.power === 'OFF' ? 'SYSTEM OFF' : esc(system_1.BOOT_STAGES[s.ext.bootStage])}</b>${s.ext.power === 'OFF' ? btn('⏻ Power on', 'boot', 'primary') : bar((s.ext.bootStage + 1) / 7 * 100)}</div>` : ''}</div><div class="mapfoot"><span><i class="legenddot" style="background:var(--violet)"></i> Kernel</span><span><i class="legenddot" style="background:var(--cyan)"></i> Memory</span><span><i class="legenddot" style="background:var(--green)"></i> CPU</span><span><i class="legenddot" style="background:var(--orange)"></i> I/O</span><span class="muted">Click a component to inspect</span></div>`; }
+function cores() { return `<div class="cores">${s.cores.map(c => { const p = s.processes.find(p => p.pid === c.runningPid); return `<button data-do="core:${c.id}" class="core ${p ? 'busy' : ''} ${p && selected === p.pid ? 'chosen' : ''}" style="--p:${p ? color(p.pid) : '#526078'}"><div><small>CORE ${String(c.id).padStart(2, '0')}</small><b>${c.phase}</b></div><strong>${p ? 'P' + p.pid : '—'}</strong><div class="instruction">${esc(c.ir || 'waiting for work')}</div>${bar(p ? 100 * (p.pcb.burst - p.pcb.burstRemaining) / p.pcb.burst : 0, 'var(--p)')}<div class="corefoot"><span>PC ${p?.pcb.pc ?? 0}</span><span>${c.busyTicks} exec</span></div></button>`; }).join('')}</div>`; }
+function ram() { return `<div class="memorytop"><b>${resident()} / ${s.memory.totalFrames} frames</b><span>${system_1.PAGE_SIZE} B / frame</span></div>${bar(resident() / s.memory.totalFrames * 100)}<div class="ramgrid">${s.memory.frames.map((pid, i) => `<button data-do="frame:${i}" class="frame ${pid !== null ? 'occupied' : ''} ${s.events.some(e => e.tick === s.clock.tick && e.data?.frame === i) ? 'fresh' : ''} ${pid !== null && selected === pid ? 'selected' : ''}" style="--p:${pid === null ? '#222b40' : color(pid)}" title="Frame ${i}: ${pid === null ? 'free' : 'P' + pid}">${String(i).padStart(2, '0')}</button>`).join('')}</div><div class="minirow"><span>FREE <b>${s.memory.totalFrames - resident()}</b></span><span>FAULTS <b>${s.ext.faults}</b></span><span>TLB <b>${s.ext.tlbHits}/${s.ext.accesses}</b></span></div>`; }
+function queues() { const groups = [['NEW', s.processes.filter(p => p.pcb.state === 'NEW')], ['READY', (0, scheduler_1.orderedReady)(s)], ['RUNNING', s.processes.filter(p => p.pcb.state === 'RUNNING')], ['WAITING', s.processes.filter(p => p.pcb.state === 'WAITING')], ['TERMINATED', s.processes.filter(p => p.pcb.state === 'TERMINATED')]]; return `<div class="queues">${groups.map(([st, ps]) => `<div class="queue"><div><i class="legenddot" style="background:${stateColor[st]}"></i>${st}<b>${ps.length}</b></div><div class="tokens">${ps.slice(-12).map(p => token(p.pid)).join('') || '<span class="muted">empty</span>'}${ps.length > 12 ? `<small>+${ps.length - 12}</small>` : ''}</div></div>`).join('')}</div>`; }
+function gantt() { const end = Math.max(20, s.clock.tick), start = Math.max(0, end - 32), span = end - start; return `<div class="gantt"><div class="ganttaxis"><span></span><div>${Array.from({ length: 9 }, (_, i) => `<span>${Math.round(start + span * i / 8)}</span>`).join('')}</div></div>${s.cores.map(c => `<div class="ganttrow"><span>C${c.id}</span><div class="track">${s.gantt.filter(g => g.core === c.id && g.end > start).map(g => `<button data-do="${g.pid >= 0 ? 'pid:' + g.pid : 'core:' + c.id}" style="left:${(Math.max(start, g.start) - start) / span * 100}%;width:${(g.end - Math.max(start, g.start)) / span * 100}%;background:${g.kind === 'RUN' ? color(g.pid) : g.kind === 'CTX' ? '#dca75d' : '#31394d'}" title="${g.kind} ${g.pid >= 0 ? 'P' + g.pid : ''} [${g.start}, ${g.end})">${g.kind === 'RUN' && g.end - g.start >= 2 ? 'P' + g.pid : g.kind === 'CTX' ? '↔' : ''}</button>`).join('')}</div></div>`).join('')}</div>`; }
+function events() { const list = s.events.filter(e => logFilter === 'ALL' || e.subsystem === logFilter).slice(-70).reverse(); return `<div class="eventlist">${list.map(e => `<button class="event ${e.level === 'error' ? 'error' : ''} ${eventId === e.id ? 'chosen' : ''}" data-do="event:${e.id}"><time>t${e.tick}</time><b class="sub-${e.subsystem}">${e.subsystem}</b><span>${esc(e.message)}</span></button>`).join('')}</div>`; }
+function graphMini() { return `<div class="resource-mini">${s.resources.map(r => `<button data-do="resource:${r.id}"><span class="resourceicon">⌘</span><span><b>${esc(r.name)}</b><small>${r.heldBy === null ? 'Available' : 'Held by P' + r.heldBy}</small></span><strong class="${r.waiting.length ? 'red' : 'green'}">${r.waiting.length} wait</strong></button>`).join('')}</div>`; }
+function overview() { return heading('01 / SYSTEM OBSERVATORY', 'Inside the machine', 'Explore the virtual computer in motion.') + `<div class="overviewgrid">${panel('System topology', topology(), '<span class="tag">EVENT DRIVEN</span>', 'topomap')}${panel('CPU fabric', cores() + `<div class="overviewchart"><small>CORE UTILIZATION · LAST 48 TICKS</small>${spark(s.history.map(x => x.util), 1, 'var(--green)')}</div>`, btn('Open ↗', 'view:cpu', 'tiny'), 'corepanel')}${panel('Physical memory', ram() + `<div class="overviewchart"><small>FRAME OCCUPANCY</small>${spark(s.ext.memoryHistory.map(x => x.used), s.memory.totalFrames)}</div>`, btn('Open ↗', 'view:memory', 'tiny'), 'ramPanel')}${panel('Process state flow', queues(), btn('Inspect ↗', 'view:cpu', 'tiny'), 'queuePanel')}${panel('Execution timeline', gantt(), '<span class="tag">PER CORE / TICKS</span>', 'ganttPanel')}${panel('Resource bus', graphMini(), btn('Graph ↗', 'view:resources', 'tiny'), 'resPanel')}${panel('Kernel event stream', events(), btn('Filter', 'logdialog', 'tiny'), 'logPanel')}</div>`; }
+function processTable() { let ps = s.processes.filter(p => procFilter === 'ALL' || p.pcb.state === procFilter).slice(-80); return `<div class="filters">${['ALL', 'NEW', 'READY', 'RUNNING', 'WAITING', 'TERMINATED'].map(x => btn(x, 'procfilter:' + x, procFilter === x ? 'current tiny' : 'tiny')).join('')}</div><div class="tablewrap"><table><thead><tr><th>PID / NAME</th><th>STATE</th><th>CORE</th><th>PRI</th><th>BURST</th><th>WAIT</th><th>FRAMES</th></tr></thead><tbody>${ps.map(p => `<tr data-do="pid:${p.pid}" tabindex="0" class="${selected === p.pid ? 'chosen' : ''}"><td><i class="legenddot" style="background:${color(p.pid)}"></i><b>P${p.pid}</b> ${esc(p.name)}</td><td style="color:${stateColor[p.pcb.state]}">${p.pcb.state}${p.pcb.waitReason ? ' / ' + p.pcb.waitReason : ''}</td><td>${p.pcb.core ?? '—'}</td><td>${p.pcb.priority}</td><td>${p.pcb.burstRemaining}/${p.pcb.burst}${bar((1 - p.pcb.burstRemaining / p.pcb.burst) * 100, color(p.pid))}</td><td>${p.pcb.waitTime}</td><td>${s.memory.frames.filter(x => x === p.pid).length}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">No processes. Start one or load a scenario.</td></tr>'}</tbody></table></div>`; }
+function cpuView() { const m = (0, metrics_1.computeMetrics)(s); return heading('02 / PROCESSOR LAB', 'CPU & process scheduling', 'Follow dispatch, execution and context switching.') + `<div class="labgrid">${panel('Scheduler controls', `<div class="controlrow">${select('algorithm', scheduler_1.ALGORITHMS.map(a => [a.id, a.name]), s.sched.algorithm)}${select('corecount', [1, 2, 4, 8].map(n => [String(n), n + ' cores']), String(s.cores.length))}${select('quantum', [1, 2, 3, 4, 5, 6, 8, 10, 20].map(n => [String(n), 'q = ' + n]), String(s.sched.quantum))}${select('overhead', [0, 1, 2, 3, 4, 5].map(n => [String(n), 'switch ' + n + 't']), String(s.sched.ctxOverhead))}${select('aging', [0, 2, 4, 8, 16].map(n => [String(n), n ? 'aging ' + n + 't' : 'aging off']), String(s.sched.aging))}</div><div class="hint">${esc(scheduler_1.ALGORITHMS.find(a => a.id === s.sched.algorithm)?.rule)}</div><div class="controlrow">${btn('＋ New process', 'new', 'primary')}${btn('Compare algorithms', 'compare')}${btn('Context switch', 'switch')}</div>`, '', 'span2')}${panel('CPU fabric', cores(), '', 'span2')}${panel('Process queues', queues(), '', 'span2')}${panel('Gantt / execution history', gantt(), '', 'span2')}${panel('Process table', processTable(), '', 'span2')}${panel('Instruction datapath', `<div class="pipelinegrid">${s.cores.map(c => { const p = s.processes.find(p => p.pid === c.runningPid); const next = p ? (0, program_1.decode)(p.pid, p.pcb.pc, p.pcb.burst).text : '—'; return `<button data-do="core:${c.id}" class="pipeline"><small>CORE ${c.id}</small><div><span><small>NEXT FETCH</small><b>${esc(next)}</b></span><i>→</i><span><small>LAST RETIRED</small><b>${esc(c.ir || '—')}</b></span><i>→</i><span><small>REGISTER FILE</small><b>${c.changed.join(' · ') || '—'}</b></span></div></button>`; }).join('')}</div><div class="hint">One modeled instruction retires per execution tick; no overlapping hardware pipeline is simulated.</div>`, '', 'span2')}${panel('Scheduling decisions', `<div class="decisionlist">${s.sched.decisions.slice(-8).reverse().map(d => `<button data-do="pid:${d.pid}"><small>t${d.tick} · CORE ${d.core}</small><b>P${d.pid}</b><span>${esc(d.reason)}</span></button>`).join('') || '<div class="empty">No scheduling decisions yet.</div>'}</div>`)}${panel('Performance', `<div class="stats"><div><small>UTILIZATION</small><b>${fmt(m.cpuUtil * 100)}%</b>${spark(s.history.map(x => x.util), 1, 'var(--green)')}</div><div><small>READY QUEUE</small><b>${m.readyLen}</b>${spark(s.history.map(x => x.queue), Math.max(1, ...s.history.map(x => x.queue)), 'var(--yellow)')}</div><div><small>AVG WAIT</small><b>${fmt(m.avgWaiting)}t</b></div><div><small>AVG TURNAROUND</small><b>${fmt(m.avgTurnaround)}t</b></div><div><small>CONTEXT SWITCHES</small><b>${m.ctxSwitches}</b></div><div><small>COMPLETED</small><b>${m.completed}</b></div></div>`)}${panel('Kernel event stream', events(), '', 'span2')}</div>`; }
+function memoryView() { const t = s.ext.lastTranslation; const p = proc(); const pages = s.ext.pages.filter(x => !p || x.pid === p.pid); return heading('03 / MEMORY LAB', 'Memory & address translation', 'Inspect physical frames, page mappings and faults.') + `<div class="labgrid">${panel('Virtual address path', `<div class="translation"><div><small>VIRTUAL ADDRESS</small><b>${t?.address ?? '—'}</b><span>${t ? 'P' + t.pid : 'Select process'}</span></div><i>→</i><div><small>MMU</small><b>${t?.vpn ?? '—'} : ${t?.offset ?? '—'}</b><span>page : offset</span></div><i>→</i><div><small>TLB / TABLE</small><b>${t ? esc(t.outcome) : '—'}</b><span>${s.ext.tlbHits} hits · ${s.ext.tlbMisses} misses</span></div><i>→</i><div><small>PHYSICAL ADDRESS</small><b>${t?.frame != null ? t.frame * system_1.PAGE_SIZE + t.offset : '—'}</b><span>${t?.frame != null ? 'frame ' + t.frame + ' · word ' + (t.value ?? '—') : 'not resident'}</span></div></div><div class="controlrow">${btn('Read address', 'address', 'primary')}${btn('Write address', 'writeaddress')}${btn('Force page fault', 'fault') + btn(s.ext.traceInstructions ? 'Auto trace: ON' : 'Auto trace: OFF', 'trace', s.ext.traceInstructions ? 'current' : '')}${select('policy', [['FIFO', 'FIFO'], ['LRU', 'LRU'], ['CLOCK', 'Clock']], s.ext.policy)}</div>`, '', 'span2')}${panel('Physical RAM', ram(), '', 'span2')}${panel('Page table', `<div class="tablewrap"><table><thead><tr><th>PID</th><th>VPN</th><th>FRAME</th><th>RESIDENT</th><th>DIRTY</th><th>LAST</th></tr></thead><tbody>${pages.map(p => `<tr data-do="page:${p.pid}:${p.vpn}" tabindex="0"><td style="color:${color(p.pid)}">P${p.pid}</td><td>${p.vpn}</td><td>${p.frame ?? '—'}</td><td class="${p.frame !== null ? 'green' : 'yellow'}">${p.frame !== null ? 'YES' : 'NO'}</td><td>${p.dirty ? '1' : '0'}</td><td>t${p.accessed}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Create a process to allocate pages.</td></tr>'}</tbody></table></div>`, btn('All pages', 'allpages', 'tiny'))}${panel('Translation lookaside buffer', `<div class="tlbgrid">${Array.from({ length: 8 }, (_, i) => { const e = s.ext.tlb[i]; return `<button data-do="${e ? 'page:' + e.pid + ':' + e.vpn : 'node:mmu'}" class="tlbcell ${e ? 'occupied' : ''}"><small>ENTRY ${i}</small><b>${e ? 'P' + e.pid + ' : ' + e.vpn : 'EMPTY'}</b><span>${e ? '→ F' + e.frame : '—'}</span></button>`; }).join('')}</div><div class="minirow"><span>HITS <b>${s.ext.tlbHits}</b></span><span>MISS <b>${s.ext.tlbMisses}</b></span><span>RATE <b>${s.ext.accesses ? Math.round(s.ext.tlbHits / s.ext.accesses * 100) : 0}%</b></span></div>`)}${panel('Paging pressure', `<div class="stats"><div><small>RESIDENT FRAMES</small><b>${resident()}</b>${spark(s.ext.memoryHistory.map(x => x.used), s.memory.totalFrames)}</div><div><small>PAGE FAULTS</small><b>${s.ext.faults}</b>${spark(s.ext.memoryHistory.map(x => x.faults), Math.max(1, s.ext.faults), 'var(--orange)')}</div><div><small>EVICTIONS</small><b>${s.ext.evictions}</b></div><div><small>DIRTY WRITEBACKS</small><b>${s.ext.writebacks}</b></div></div><div class="controlrow">${btn('Memory pressure', 'pressure', 'primary')}${btn('Replacement experiment', 'lab:pages')}</div>`)}${panel('Backing store / transfer queue', jobs())}${panel('Kernel event stream', events(), '', 'span2')}</div>`; }
+function resourceGraph() { const involved = [...new Set(s.resources.flatMap(r => [...(r.heldBy === null ? [] : [r.heldBy]), ...r.waiting]))]; const pos = new Map(involved.map((p, i) => [p, { x: 65 + i * 560 / Math.max(1, involved.length - 1), y: 70 }])); const rx = (i) => 200 + i * 280; return `<svg class="resourcegraph" viewBox="0 0 690 310" role="img" aria-label="Resource allocation graph"><defs><marker id="grantarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#75e4a7"/></marker><marker id="waitarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#fa8091"/></marker></defs>${s.resources.map((r, i) => { const x = rx(i); return `${r.heldBy !== null && pos.has(r.heldBy) ? `<path d="M${x - 14} 219Q${x - 55} 145 ${pos.get(r.heldBy).x} 97" stroke="#75e4a7" fill="none" stroke-width="2" marker-end="url(#grantarrow)"/>` : ''}${r.waiting.map(p => `<path d="M${pos.get(p).x} 99Q${x + 70} 145 ${x + 14} 220" stroke="#fa8091" fill="none" stroke-width="2.6" stroke-dasharray="6 5" marker-end="url(#waitarrow)" class="${s.clock.running ? 'hotedge' : ''}"/>`).join('')}<g data-do="resource:${r.id}" tabindex="0" role="button"><rect x="${x - 66}" y="222" width="132" height="62" rx="10" fill="#181f31" stroke="${r.waiting.length ? '#fa8091' : '#52617c'}"/><text x="${x}" y="246" text-anchor="middle" fill="#e4e9f7" font-size="13">${esc(r.name)}</text><text x="${x}" y="266" text-anchor="middle" fill="#aab6ce" font-size="11">${r.heldBy === null ? 'FREE' : 'P' + r.heldBy}</text></g>`; }).join('')}${involved.map(p => { const x = pos.get(p).x; return `<g data-do="pid:${p}" tabindex="0" role="button"><circle cx="${x}" cy="70" r="30" fill="#151b2c" stroke="${s.ext.deadlocked.includes(p) ? '#fa8091' : color(p)}" stroke-width="3"/><text x="${x}" y="75" text-anchor="middle" fill="${color(p)}" font-size="13">P${p}</text></g>`; }).join('')}${!involved.length ? '<text x="345" y="85" text-anchor="middle" fill="#8290a9" font-size="14">Request a resource or create a deadlock</text>' : ''}</svg>`; }
+function resourcesView() { return heading('04 / RESOURCE LAB', 'Locks & deadlocks', 'Inspect ownership, circular wait and recovery.') + `<div class="labgrid">${panel('Resource allocation graph', `<div class="deadbanner ${s.ext.deadlocked.length ? 'bad' : ''}"><b>${s.ext.deadlocked.length ? 'DEADLOCK DETECTED' : 'NO CIRCULAR WAIT'}</b><span>${s.ext.deadlocked.map(p => 'P' + p).join(' ↔ ') || 'Single-instance resource model'}</span></div>${resourceGraph()}<div class="mapfoot"><span class="green">→ allocation</span><span class="red">⇢ request</span><span>click nodes to inspect</span></div><div class="controlrow">${btn('Create deadlock', 'deadlock', 'danger')}${btn('Recover by terminating', 'resolve', 'primary')}${btn('Request resource', 'request')}${btn('Release resource', 'release')}</div>`, '', 'span2')}${panel('Resource ownership', graphMini())}${panel('Deadlock conditions', `<div class="conditionlist">${['Mutual exclusion', 'Hold and wait', 'No preemption', 'Circular wait'].map((x, i) => `<div><span>${x}</span><b class="${(i === 0 || i === 2 || i === 1 && s.resources.some(r => r.waiting.some(pid => s.resources.some(q => q.heldBy === pid))) || i === 3 && s.ext.deadlocked.length) ? 'yellow' : 'muted'}">${i === 0 || i === 2 ? 'MODEL RULE' : i === 3 ? s.ext.deadlocked.length ? 'PRESENT' : 'ABSENT' : s.resources.some(r => r.waiting.some(pid => s.resources.some(q => q.heldBy === pid))) ? 'PRESENT' : 'ABSENT'}</b></div>`).join('')}</div>${btn('Banker’s safety experiment', 'lab:banker', 'wide')}`)}${panel('Process state flow', queues(), '', 'span2')}${panel('Synchronization / race conditions', syncPanel(), '', 'span2')}${panel('Kernel events', events(), '', 'span2')}</div>`; }
+function jobs() { return `<div class="joblist">${s.ext.jobs.map(j => `<button data-do="pid:${j.pid}"><span><b>${esc(j.device)}</b> · ${esc(j.operation)}</span><small>P${j.pid} / t${j.end}</small>${bar((s.clock.tick - j.start) / (j.end - j.start) * 100, 'var(--orange)')}</button>`).join('') || '<div class="empty">No pending transfers</div>'}</div><div class="minirow"><span>COMPLETED <b>${s.ext.ioDone}</b></span><span>IRQ <b>${s.ext.interrupts}</b></span></div>`; }
+function syncPanel() { const z = s.ext.sync; return `<div class="syncdiagram"><div><small>THREAD A</small><b>${z.reads[0]}</b></div><i>⇄</i><div class="counter"><small>SHARED COUNTER</small><b>${z.counter}</b></div><i>⇄</i><div><small>THREAD B</small><b>${z.reads[1]}</b></div></div><div class="hint">${esc(z.result)} · ${z.locked ? 'mutex protected' : 'no mutex'} · step ${z.stage}/4</div><div class="controlrow">${btn('Race condition', 'race', 'danger')}${btn('With mutex', 'mutex', 'primary')}</div>`; }
+function hardwareView() { return heading('05 / HARDWARE LAB', 'Boot, interrupts & storage', 'Follow device requests from syscall to completion.') + `<div class="labgrid">${panel('Computer startup', `<div class="bootsteps">${system_1.BOOT_STAGES.map((b, i) => `<div class="${s.ext.bootStage >= i ? 'done' : ''} ${s.ext.bootStage === i ? 'now' : ''}"><b>${i + 1}</b><span>${esc(b)}</span></div>`).join('')}</div><div class="controlrow">${btn('Power on', 'boot', 'primary')}${btn('Shut down', 'shutdown')}</div>`, '', 'span2')}${panel('Kernel mode & interrupt path', `<div class="translation"><div><small>USER</small><b>APP</b></div><i>→</i><div><small>TRAP / IRQ</small><b>${s.ext.interrupts}</b></div><i>→</i><div><small>PRIVILEGE</small><b>${s.ext.mode}</b></div></div><div class="hint">Last interrupt: ${esc(s.ext.lastInterrupt)}</div><div class="controlrow">${btn('getpid()', 'syscall')}${btn('Keyboard IRQ', 'irq', 'primary')}</div>`)}${panel('Device queues / DMA', jobs() + `<div class="controlrow">${btn('Disk request', 'device:Disk')}${btn('Printer request', 'device:Printer')}${btn('Keyboard request', 'device:Keyboard')}</div>`)}${panel('Virtual disk blocks', `<div class="memorytop"><b>${s.ext.disk.filter(x => x !== null).length}/48 blocks</b><span>1 KiB / block</span></div><div class="diskgrid">${s.ext.disk.map((f, i) => `<button data-do="disk:${i}" style="--p:${f ? palette[s.ext.files.findIndex(x => x.name === f) % palette.length] : '#242d40'}" class="frame ${f ? 'occupied' : ''}" title="${esc(f ?? 'Free')} · block ${i}">${i}</button>`).join('')}</div><div class="minirow"><span>HEAD <b>${s.ext.diskHead}</b></span><span>MOVEMENT <b>${s.ext.diskMoves}</b></span></div>${spark(s.ext.diskHistory, 48, 'var(--orange)')}`)}${panel('Virtual filesystem', `<div class="filelist">${s.ext.files.map(f => `<div><button data-do="file:${f.name}">▤ ${esc(f.name)} <small>${f.bytes / 1024} KiB</small></button>${btn('Read', 'readfile:' + f.name, 'tiny')}${btn('Delete', 'deletefile:' + f.name, 'tiny')}</div>`).join('') || '<div class="empty">No virtual files. Create one to see its allocated blocks.</div>'}</div><div class="controlrow">${btn('＋ Create file', 'newfile', 'primary')}${btn('Disk scheduling lab', 'lab:disk')}</div>`)}${panel('Kernel event stream', events(), '', 'span2')}</div>`; }
+function inspector() { const p = proc(), kind = focus.kind, id = focus.id; let title = 'System inspector', body = ''; const kv = (rows) => `<dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`; if (kind === 'pid' && p) {
+    const b = p.pcb, c = s.cores.find(c => c.id === b.core);
+    title = `P${p.pid} / ${p.name}`;
+    body = `<div class="inspecthero" style="--p:${color(p.pid)}"><small>PROCESS CONTROL BLOCK</small><b style="color:${stateColor[b.state]}">${b.state}</b><span>${b.waitReason ?? (b.core !== null ? 'Core ' + b.core : 'Not executing')}</span>${bar(100 * (b.burst - b.burstRemaining) / b.burst, color(p.pid))}</div>${kv([['Parent', b.ppid], ['Priority', b.priority], ['PC', b.pc], ['CPU time', b.cpuTime], ['Burst left', b.burstRemaining], ['Ready wait', b.waitTime], ['Blocked', b.blockedTime], ['Resident frames', s.memory.frames.filter(x => x === p.pid).length], ['Locks', b.owns.join(', ') || '—']])}<h3>REGISTERS</h3><div class="registers">${Object.entries(c?.regs ?? b.registers).map(([k, v]) => `<div class="${c?.changed.includes(k) ? 'changed' : ''}"><small>${k.toUpperCase()}</small><b>${v.toString(16).padStart(4, '0')}</b></div>`).join('')}</div><div class="inspectactions">${btn('Suspend', 'suspend')}${btn('Resume', 'resume')}${btn('Fork child', 'fork')}${btn('Terminate', 'kill', 'danger')}${btn('Set priority', 'priority')}${btn('Memory map', 'view:memory')}${btn('Request lock', 'request')}${btn('I/O request', 'io')}</div>`;
+}
+else if (kind === 'core') {
+    const c = s.cores[Number(id)];
+    title = `CPU core ${id}`;
+    if (c) {
+        body = `<div class="inspecthero"><small>EXECUTION UNIT</small><b>${c.phase}</b><span>${esc(c.ir || 'Idle')}</span></div>${kv([['Current PID', c.runningPid ?? '—'], ['Execution ticks', c.busyTicks], ['Idle ticks', c.idleTicks], ['Switch ticks', c.ctxTicks], ['Switch count', c.ctxCount], ['Quantum used', c.sliceUsed]])}<div class="registers">${Object.entries(c.regs).map(([k, v]) => `<div><small>${k}</small><b>${v.toString(16)}</b></div>`).join('')}</div>${c.runningPid !== null ? token(c.runningPid) : ''}${btn('Switch context', 'switch', 'wide')}`;
+    }
+}
+else if (kind === 'frame' || kind === 'page') {
+    const f = kind === 'frame' ? Number(id) : s.ext.pages.find(x => `${x.pid}:${x.vpn}` === id)?.frame;
+    const pg = kind === 'page' ? s.ext.pages.find(x => `${x.pid}:${x.vpn}` === id) : s.ext.pages.find(x => x.frame === f);
+    title = kind === 'frame' ? `RAM frame ${id}` : `Virtual page ${id}`;
+    body = `<div class="inspecthero"><small>MEMORY LOCATION</small><b>${pg?.frame != null ? 'RESIDENT' : pg ? 'NONRESIDENT' : 'FREE'}</b><span>${pg ? 'P' + pg.pid : 'No owner'}</span></div>${kv([['Frame', pg?.frame ?? f ?? '—'], ['Address', f != null ? f * system_1.PAGE_SIZE : '—'], ['VPN', pg?.vpn ?? '—'], ['Dirty', pg?.dirty ? 'Yes' : 'No'], ['Referenced', pg?.ref ? 'Yes' : 'No'], ['Loaded at', pg?.loaded ?? '—'], ['Accessed at', pg?.accessed ?? '—'], ['Stored words', pg ? Object.entries(pg.words).map(([o, v]) => o + ':' + v).join(', ') || '—' : '—']])}${pg ? token(pg.pid) : ''}${btn('Open memory lab', 'view:memory', 'wide')}`;
+}
+else if (kind === 'resource') {
+    const r = s.resources.find(x => x.id === id);
+    title = r?.name ?? 'Resource';
+    if (r)
+        body = `<div class="inspecthero"><small>EXCLUSIVE LOCK</small><b>${r.heldBy === null ? 'FREE' : 'OWNED'}</b></div>${kv([['Owner', r.heldBy ?? '—'], ['Waiters', r.waiting.length]])}<div class="tokens">${r.heldBy !== null ? token(r.heldBy) : ''}${r.waiting.map(p => token(p)).join('')}</div>${btn('Request', 'request', 'wide')}${btn('Release', 'release', 'wide')}`;
+}
+else if (kind === 'event') {
+    const e = s.events.find(x => x.id === Number(id));
+    title = 'Event detail';
+    if (e)
+        body = `<div class="inspecthero"><small>${esc(e.subsystem)} / t${e.tick}</small><b>${esc(e.kind)}</b><span>${esc(e.message)}</span></div>${kv(Object.entries(e.data ?? {}))}${e.pid !== undefined ? token(e.pid) : ''}`;
+}
+else if (kind === 'file' || kind === 'disk') {
+    const name = kind === 'disk' ? s.ext.disk[Number(id)] : id;
+    const f = s.ext.files.find(x => x.name === name);
+    title = kind === 'disk' ? `Disk block ${id}` : 'File metadata';
+    body = f ? kv([['Name', f.name], ['Size', f.bytes + ' B'], ['Blocks', f.blocks.join(', ')], ['Owner', f.owner]]) : '<div class="empty">Unallocated disk block.</div>';
+}
+else if (kind === 'node') {
+    const n = nodes.find(n => n.id === id);
+    title = n?.title ?? 'System component';
+    const details = { user: 'Applications request kernel services and execute on scheduled cores.', sys: 'A modeled trap enters privileged mode; the kernel returns control to user mode.', kernel: 'Coordinates processes, memory, devices, and resources using a single virtual clock.', pcb: 'The process control block stores the process state, saved registers and accounting.', sched: 'Chooses eligible processes according to the selected scheduling algorithm.', cpu: 'Each core retires one modeled instruction per tick when executing.', mmu: 'Splits virtual addresses and consults the TLB and per-process page tables.', ram: 'Physical frames hold resident pages and record ownership.', locks: 'Exclusive resources can block a process until their current owner releases them.', io: 'A request blocks the process; completion raises a modeled interrupt.', disk: 'Virtual storage tracks allocated blocks and simulated transfers.' };
+    body = `<div class="inspecthero"><small>COMPONENT</small><b style="color:${n?.c}">${esc(n?.sub())}</b><span>${esc(details[id])}</span></div>${btn('Explore subsystem', `view:${['cpu', 'sched', 'pcb', 'user'].includes(id) ? 'cpu' : ['mmu', 'ram'].includes(id) ? 'memory' : id === 'locks' ? 'resources' : 'hardware'}`, 'wide')}`;
+}
+else {
+    body = `<div class="inspecthero"><small>VIRTUAL COMPUTER</small><b>${s.ext.power}</b><span>${s.cores.length} cores · ${s.memory.totalFrames} frames</span></div>${kv([['Active processes', active().length], ['Ready queue', s.sched.ready.length], ['Waiting', s.processes.filter(p => p.pcb.state === 'WAITING').length], ['Page faults', s.ext.faults], ['I/O complete', s.ext.ioDone], ['Interrupts', s.ext.interrupts]])}<div class="inspectactivity"><small>CPU · EXECUTION ACTIVITY</small>${spark(s.history.map(h => h.util), 1, 'var(--green)')}<small>READY QUEUE DEPTH</small>${spark(s.history.map(h => h.queue), Math.max(1, ...s.history.map(h => h.queue)), 'var(--yellow)')}</div><div class="hint">Click a node, process, core, frame or event to inspect.</div>${btn('Start a custom process', 'new', 'wide primary')}`;
+} return `<div class="asidehead"><small>03 / INSPECT</small><h2>${esc(title)}</h2></div><div class="inspectbody">${body}</div><div class="inspectorbottom"><h3>RECENT SIGNALS</h3>${s.events.slice(-5).reverse().map(e => `<button data-do="event:${e.id}"><i class="legenddot" style="background:${e.level === 'error' ? 'var(--red)' : 'var(--violet)'}"></i><span>${esc(e.kind)}</span><time>t${e.tick}</time></button>`).join('')}${btn('Reset selection', 'clear', 'wide')}</div>`; }
+function numbers(v, max = 200) { const a = v.split(',').map(x => x.trim()).map(x => x === '' ? NaN : Number(x)); if (!a.length || a.length > max || a.some(x => !Number.isInteger(x) || x < 0 || x > 100000))
+    throw Error('Enter comma-separated nonnegative integers'); return a; }
+function computeLab() { const n = labInput; labStep = 0; if (lab === 'pages') {
+    const a = numbers(n.refs, 60);
+    if (!Number.isInteger(n.frames) || n.frames < 1 || n.frames > 12)
+        throw Error('Frames must be 1–12');
+    labResult = (0, labs_1.replacement)(a, n.frames, n.policy);
+}
+else if (lab === 'allocation')
+    labResult = { ...(0, labs_1.allocation)(numbers(n.blocks, 30), numbers(n.requests, 30), n.policy), blocks: numbers(n.blocks, 30) };
+else if (lab === 'banker')
+    labResult = (0, labs_1.banker)(numbers(n.available, 10), n.alloc.split(';').map(x => numbers(x, 10)), n.max.split(';').map(x => numbers(x, 10)));
+else if (lab === 'segments') {
+    const segs = n.segments.split(';').map(x => numbers(x, 2));
+    if (segs.some(x => x.length !== 2 || x[1] < 1) || !Number.isInteger(n.segment) || n.segment < 0 || n.segment >= segs.length || !Number.isInteger(n.offset) || n.offset < 0)
+        throw Error('Invalid segment or offset');
+    const [base, limit] = segs[n.segment];
+    labResult = { segs, base, limit, valid: n.offset < limit, physical: base + n.offset };
+}
+else {
+    const req = numbers(n.disk, 60);
+    if (req.some(x => x > 199) || n.head < 0 || n.head > 199 || !Number.isInteger(n.head))
+        throw Error('Use cylinders 0–199');
+    labResult = (0, labs_1.diskSchedule)(req, n.head, n.policy);
+} }
+function labView() { const n = labInput; let body = ''; const r = labResult; if (lab === 'pages') {
+    body = `<div class="labforms">${field('refs', 'Reference string', n.refs, 'text')}${field('frames', 'Frames', n.frames, 'number', 1, 12)}${select('labpolicy', ['FIFO', 'LRU', 'OPT', 'CLOCK'].map(x => [x, x]), n.policy)}</div>${r ? `<div class="stats"><div><small>FAULTS / TOTAL</small><b>${r.faults}</b></div><div><small>HITS / TOTAL</small><b>${r.hits}</b></div></div><div class="refgrid">${r.steps.map((x, i) => `<button data-do="labstep:${i}" class="refcol ${i === labStep ? 'chosen' : ''}"><b>${x.page}</b>${x.frames.map((f) => `<span>${f ?? '–'}</span>`).join('')}<small class="${x.hit ? 'green' : 'red'}">${x.hit ? 'HIT' : 'FAULT'}</small></button>`).join('')}</div><div class="hint">Step ${labStep + 1}: page ${r.steps[labStep]?.page} · ${r.steps[labStep]?.hit ? 'hit' : 'fault'} · victim ${r.steps[labStep]?.victim ?? 'none'}</div>` : ''}`;
+}
+else if (lab === 'allocation') {
+    const step = r?.steps[labStep];
+    body = `<div class="labforms">${field('blocks', 'Free block sizes', n.blocks, 'text')}${field('requests', 'Allocation requests', n.requests, 'text')}${select('labpolicy', ['FIRST', 'BEST', 'WORST', 'NEXT'].map(x => [x, x + ' fit']), n.policy)}</div>${step ? `<div class="allocbars">${step.free.map((v, i) => `<div><span>Block ${i + 1} · ${v} free</span>${bar(v / Math.max(1, r.blocks[i]) * 100, step.at === i ? 'var(--yellow)' : 'var(--cyan)')}</div>`).join('')}</div><div class="hint">Request ${step.n} → ${step.at < 0 ? 'allocation failed' : 'block ' + (step.at + 1)}</div>` : ''}`;
+}
+else if (lab === 'banker') {
+    body = `<div class="labforms">${field('available', 'Available vector', n.available, 'text')}${field('alloc', 'Allocation rows (; separated)', n.alloc, 'text')}${field('max', 'Maximum demand rows', n.max, 'text')}</div>${r ? `<div class="deadbanner ${r.safe ? '' : 'bad'}"><b>${r.safe ? 'SAFE STATE' : 'UNSAFE STATE'}</b><span>${r.sequence.map((p) => 'P' + p).join(' → ') || 'No safe sequence'}</span></div><div class="tablewrap"><table><thead><tr><th>PROCESS</th><th>NEED</th><th>FINISHED BY THIS STEP</th></tr></thead><tbody>${r.need.map((row, i) => `<tr><td>P${i}</td><td>${row.join(' / ')}</td><td>${r.sequence.slice(0, labStep + 1).includes(i) ? 'YES' : 'NO'}</td></tr>`).join('')}</tbody></table></div><div class="hint">Work vector: ${r.steps[labStep]?.work.join(', ') ?? n.available} · unsafe does not necessarily mean deadlocked.</div>` : ''}`;
+}
+else if (lab === 'segments') {
+    body = `<div class="labforms">${field('segments', 'Segments: base,limit; ...', n.segments, 'text')}${field('segment', 'Segment number', n.segment, 'number', 0, 20)}${field('offset', 'Byte offset', n.offset, 'number', 0, 100000)}</div>${r ? `<div class="translation"><div><small>LOGICAL</small><b>${n.segment}:${n.offset}</b></div><i>→</i><div><small>BOUNDS CHECK</small><b>${r.valid ? 'PASS' : 'FAULT'}</b><span>offset &lt; ${r.limit}</span></div><i>→</i><div><small>PHYSICAL ADDRESS</small><b>${r.valid ? r.physical : 'DENIED'}</b><span>base ${r.base} + offset</span></div></div><div class="allocbars">${r.segs.map((x, i) => `<div><span>Segment ${i} · base ${x[0]} · limit ${x[1]}</span>${bar(x[1] / Math.max(...r.segs.map((v) => v[1])) * 100, i === n.segment ? 'var(--yellow)' : 'var(--cyan)')}</div>`).join('')}</div>` : ''}`;
+}
+else {
+    const order = r ? [n.head, ...r.order] : [];
+    body = `<div class="labforms">${field('disk', 'Request cylinders', n.disk, 'text')}${field('head', 'Initial head', n.head, 'number', 0, 199)}${select('labpolicy', ['FCFS', 'SSTF', 'SCAN', 'CSCAN'].map(x => [x, x]), n.policy)}</div>${r ? `<div class="stats"><div><small>TOTAL SEEK DISTANCE</small><b>${r.distance}</b></div><div><small>HEAD POSITION</small><b>${order[Math.min(labStep + 1, order.length - 1)]}</b></div></div><svg class="diskplot" viewBox="0 0 650 240"><path d="M35 20V215H630" stroke="#46516a" fill="none"/>${[0, 50, 100, 150, 199].map(v => `<text x="${35 + v / 199 * 590}" y="233" text-anchor="middle" fill="#9aa8c0" font-size="12">${v}</text>`).join('')}<polyline points="${order.map((v, i) => `${35 + v / 199 * 590},${20 + i * 190 / Math.max(1, order.length - 1)}`).join(' ')}" fill="none" stroke="#495574" stroke-width="2"/><polyline points="${order.slice(0, labStep + 2).map((v, i) => `${35 + v / 199 * 590},${20 + i * 190 / Math.max(1, order.length - 1)}`).join(' ')}" fill="none" stroke="#43d9e8" stroke-width="3"/>${order.map((v, i) => `<circle cx="${35 + v / 199 * 590}" cy="${20 + i * 190 / Math.max(1, order.length - 1)}" r="4" fill="${i <= labStep + 1 ? '#43d9e8' : '#495574'}"/>`).join('')}</svg>` : ''}`;
+} return heading('06 / ALGORITHM LAB', 'Experiments', 'Independent, step-by-step algorithm sandboxes.') + `<div class="labgrid">${panel('Choose experiment', `<div class="controlrow">${[['pages', 'Page replacement'], ['allocation', 'Memory allocation'], ['banker', 'Banker’s algorithm'], ['disk', 'Disk scheduling'], ['segments', 'Segmentation']].map(([v, t]) => btn(t, 'lab:' + v, lab === v ? 'current' : '')).join('')}</div><p class="hint">These experiments use independent data and do not mutate the live operating system.</p>`, '', 'span2')}${panel('Interactive experiment', body + `<div class="controlrow">${btn('Calculate', 'labcalc', 'primary')}${lab !== 'segments' ? btn('← Previous', 'labprev') + btn('Next step →', 'labnext') : ''}</div>`, '', 'span2')}${panel('Model notes', '<div class="hint">Page replacement: OPT uses known future references. Allocation: variable-size free blocks, no compaction. Banker: safety test with multiple resource instances. Disk: cylinders 0–199, upward initial direction. Segmentation: separate base/limit model, not combined with paging.</div>', '', 'span2')}</div>`; }
+function save() { history.push(structuredClone(s)); if (history.length > 80)
+    history.shift(); }
+function perform(a, p, auto = true) { save(); s = (0, engine_1.dispatch)(s, a, p); notice = ''; const last = s.events.at(-1); if (last?.kind === 'REJECTED')
+    notice = last.message;
+else if (auto && s.ext.power !== 'OFF')
+    s = (0, engine_1.setRunning)(s, true); if (a === 'SHUTDOWN')
+    s = (0, engine_1.setRunning)(s, false); render(); scheduleTimer(); }
+function step() { save(); s = (0, engine_1.tick)(s); notice = ''; render(); }
+function scheduleTimer() { if (timer !== undefined)
+    window.clearInterval(timer); timer = undefined; if (s.clock.running)
+    timer = window.setInterval(() => { if (view === 'labs' || $('dialog').open || ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName ?? ''))
+        return; step(); if (s.ext.power === 'ON' && !active().length && !s.arrivals.length && !s.pending.length && !s.ext.jobs.length && !s.ext.sync.active) {
+        s = (0, engine_1.setRunning)(s, false);
+        render();
+        scheduleTimer();
+    } }, Math.round(850 / speed)); }
+function choose(pid) { selected = pid; focus = { kind: 'pid', id: String(pid) }; }
+function changeView(v) { if (v === 'labs') {
+    s = (0, engine_1.setRunning)(s, false);
+    scheduleTimer();
+} view = v; eventId = -1; $('main').scrollTop = 0; render(); }
+function dialog(title, html, submit, fn) { const d = $('dialog'); d.innerHTML = `<form id="modalform"><div class="dialoghead"><h2>${esc(title)}</h2><button type="button" data-do="close">×</button></div><div class="dialogbody">${html}</div><div class="dialogfoot"><button type="button" data-do="close">Cancel</button><button class="primary" type="submit">${esc(submit)}</button></div></form>`; d.querySelectorAll('input,select,textarea').forEach(el => { if (el.id)
+    el.setAttribute('name', el.id); }); d.showModal(); $('modalform').addEventListener('submit', e => { e.preventDefault(); try {
+    fn(new FormData(e.target));
+    d.close();
+}
+catch (err) {
+    let x = d.querySelector('.modalerror');
+    if (!x) {
+        x = document.createElement('p');
+        x.className = 'modalerror';
+        d.querySelector('.dialogbody').appendChild(x);
+    }
+    x.textContent = err.message;
+} }); }
+function getPid(f) { const n = Number(f.get('pid')); if (!s.processes.some(p => p.pid === n && p.pcb.state !== 'TERMINATED'))
+    throw Error('Choose a live process'); return n; }
+function pidSelect() { return select('pid', active().map(p => [String(p.pid), `P${p.pid} · ${p.name} · ${p.pcb.state}`]), String(selected ?? active()[0]?.pid ?? '')); }
+function newProcess() { dialog('Create a process', field('name', 'Process name', 'App-' + s.nextPid, 'text') + field('burst', 'CPU burst / ticks', 18, 'number', 2, 99) + field('priority', 'Priority / 1 = highest', 3, 'number', 1, 9) + field('pages', 'Initial resident pages', 4, 'number', 1, 16), 'Start process', f => { perform('START_PROCESS', { spec: { name: String(f.get('name')), burst: Number(f.get('burst')), priority: Number(f.get('priority')), memPages: Number(f.get('pages')) } }); }); }
+function doAction(a) { const [k, ...parts] = a.split(':'), id = parts.join(':'); if (k === 'view') {
+    changeView(id);
+    return;
+} if (k === 'pid') {
+    choose(Number(id));
+    render();
+    return;
+} if (k === 'node' || k === 'core' || k === 'frame' || k === 'page' || k === 'resource' || k === 'event' || k === 'file' || k === 'disk') {
+    focus = { kind: k, id };
+    if (k === 'core') {
+        const p = s.cores[Number(id)]?.runningPid;
+        if (p != null)
+            selected = p;
+    }
+    if (k === 'frame') {
+        selected = s.memory.frames[Number(id)] ?? null;
+    }
+    if (k === 'page')
+        selected = Number(parts[0]);
+    if (k === 'event') {
+        eventId = Number(id);
+        const e = s.events.find(x => x.id === eventId);
+        if (e?.pid !== undefined)
+            selected = e.pid;
+    }
+    render();
+    return;
+} if (k === 'procfilter') {
+    procFilter = id;
+    render();
+    return;
+} if (k === 'log') {
+    logFilter = id;
+    render();
+    return;
+} if (k === 'logdialog') {
+    dialog('Filter events', select('subsystem', ['ALL', 'USER', 'SYSCALL', 'KERNEL', 'SCHEDULER', 'CPU', 'MEMORY', 'IO', 'DISK'].map(x => [x, x]), logFilter), 'Apply', f => { logFilter = String(f.get('subsystem')); render(); });
+    return;
+} if (k === 'lab') {
+    lab = id;
+    labInput.policy = id === 'pages' ? 'LRU' : id === 'allocation' ? 'FIRST' : id === 'disk' ? 'SSTF' : '';
+    computeLab();
+    changeView('labs');
+    return;
+} if (k === 'labstep') {
+    labStep = Number(id);
+    render();
+    return;
+} if (k === 'labcalc') {
+    try {
+        computeLab();
+        notice = 'Experiment calculated';
+    }
+    catch (e) {
+        notice = e.message;
+    }
+    render();
+    return;
+} if (k === 'labprev' || k === 'labnext') {
+    const max = lab === 'disk' ? (labResult?.order.length ?? 1) - 1 : (labResult?.steps.length ?? 1) - 1;
+    labStep = Math.max(0, Math.min(max, labStep + (k === 'labnext' ? 1 : -1)));
+    render();
+    return;
+} if (k === 'trace') {
+    perform('SET_TRACE', { value: s.ext.traceInstructions ? 0 : 1 }, false);
+    return;
+} if (k === 'run') {
+    s = (0, engine_1.setRunning)(s, !s.clock.running);
+    render();
+    scheduleTimer();
+    return;
+} if (k === 'step') {
+    s = (0, engine_1.setRunning)(s, false);
+    step();
+    scheduleTimer();
+    return;
+} if (k === 'back') {
+    if (history.length) {
+        s = history.pop();
+        s = (0, engine_1.setRunning)(s, false);
+        selected = null;
+        focus = { kind: 'system', id: '' };
+        notice = 'Restored previous simulation checkpoint';
+    }
+    render();
+    scheduleTimer();
+    return;
+} if (k === 'reset') {
+    save();
+    s = (0, engine_1.dispatch)((0, engine_1.createInitialState)(42, s.cores.length), 'SET_TRACE', { value: 1 });
+    selected = null;
+    focus = { kind: 'system', id: '' };
+    eventId = -1;
+    notice = 'Fresh virtual machine';
+    render();
+    scheduleTimer();
+    return;
+} if (k === 'fullscreen') {
+    if (document.fullscreenElement)
+        void document.exitFullscreen();
+    else
+        void document.documentElement.requestFullscreen().catch(() => { });
+    return;
+} if (k === 'clear' || k === 'allpages') {
+    selected = null;
+    eventId = -1;
+    focus = { kind: 'system', id: '' };
+    render();
+    return;
+} if (k === 'close') {
+    $('dialog').close();
+    return;
+} if (k === 'help') {
+    dialog('How to use Kernel Pulse', '<p>Start a process or load a preset. Click any process, core, frame, resource, event or topology node to inspect it. Switch labs without resetting the virtual machine.</p><p>Run/Pause controls time. Step advances one tick. Back restores one of the last 80 checkpoints. Experiments are independent from the main simulation.</p><p>This is a deterministic educational model, not a real kernel. File contents, hardware registers and device transfers are simplified. No network requests or host OS access are required.</p>', 'Close', () => { });
+    return;
+} if (k === 'new') {
+    newProcess();
+    return;
+} if (k === 'custom') {
+    dialog('Custom workload', '<p>One process per line: name, arrival, burst, priority, resident pages.</p><textarea id="workload" rows="6">Editor,0,14,3,4\nBrowser,2,18,2,5\nCompiler,4,20,4,3</textarea>', 'Load workload', f => { const rows = String(f.get('workload')).trim().split('\n').map(line => { const [name, a, b, p, m] = line.split(',').map(x => x.trim()); const vals = [a, b, p, m].map(Number); if (!/^[\w.-]{1,14}$/.test(name) || vals.some(x => !Number.isInteger(x)) || vals[0] < 0 || vals[0] > 300 || vals[1] < 2 || vals[1] > 99 || vals[2] < 1 || vals[2] > 9 || vals[3] < 1 || vals[3] > 16)
+        throw Error('Invalid workload row: ' + line); return { name, arrival: vals[0], burst: vals[1], priority: vals[2], memPages: vals[3] }; }); if (rows.length > 40)
+        throw Error('Maximum 40 processes'); save(); s = (0, engine_1.runScenario)({ id: 'custom', name: 'Custom', description: '', actions: [], setup: { processes: rows, cores: s.cores.length, algorithm: s.sched.algorithm, quantum: s.sched.quantum, ctxOverhead: s.sched.ctxOverhead } }, 42); s = (0, engine_1.dispatch)(s, 'SET_TRACE', { value: 1 }); selected = null; focus = { kind: 'system', id: '' }; changeView('cpu'); scheduleTimer(); });
+    return;
+} if (k === 'preset') {
+    const sc = engine_1.SCENARIOS.find(x => x.id === $('preset').value);
+    if (sc) {
+        save();
+        s = (0, engine_1.dispatch)((0, engine_1.runScenario)(sc, 42, s.cores.length), 'SET_TRACE', { value: 1 });
+        selected = null;
+        focus = { kind: 'system', id: '' };
+        render();
+        scheduleTimer();
+    }
+    return;
+} if (k === 'compare') {
+    if (!s.processes.some(p => p.pcb.arrival >= 0)) {
+        notice = 'Load a CPU workload first';
+        render();
+        return;
+    }
+    const rows = (0, compare_1.compareAlgorithms)(s);
+    dialog('Scheduling comparison', '<p>Same admitted workload, isolated CPU-only runs.</p><div class="tablewrap"><table><thead><tr><th>ALGORITHM</th><th>WAIT</th><th>TURNAROUND</th><th>SWITCHES</th><th>MAKESPAN</th></tr></thead><tbody>' + rows.map(r => `<tr><td>${esc(r.label)}</td><td>${fmt(r.avgWait)}</td><td>${fmt(r.avgTurn)}</td><td>${r.ctx}</td><td>${r.finished ? r.makespan : 'limit'}</td></tr>`).join('') + '</tbody></table></div>', 'Close', () => { });
+    return;
+} if (k === 'address' || k === 'writeaddress') {
+    if (!active().length) {
+        notice = 'Start a process first';
+        render();
+        return;
+    }
+    dialog(k === 'address' ? 'Read virtual address' : 'Write virtual address', pidSelect() + field('address', 'Virtual byte address', 0, 'number', 0, 20479), 'Translate', f => { const pid = getPid(f); choose(pid); perform('MEM_ACCESS', { pid, address: Number(f.get('address')), write: k === 'writeaddress' }); });
+    return;
+} if (k === 'request' || k === 'release') {
+    dialog(k === 'request' ? 'Request resource' : 'Release resource', pidSelect() + select('resource', s.resources.map(r => [r.id, r.name]), focus.kind === 'resource' ? focus.id : 'R1'), k === 'request' ? 'Request' : 'Release', f => perform(k === 'request' ? 'REQUEST_RESOURCE' : 'RELEASE_RESOURCE', { pid: getPid(f), resource: String(f.get('resource')) }));
+    return;
+} if (k === 'priority') {
+    dialog('Change priority', pidSelect() + field('priority', 'Priority', 3, 'number', 1, 9), 'Apply', f => perform('SET_PRIORITY', { pid: getPid(f), value: Number(f.get('priority')) }, false));
+    return;
+} if (k === 'newfile') {
+    dialog('Create virtual file', field('file', 'File name', 'notes-' + (s.ext.files.length + 1) + '.txt', 'text') + field('size', 'Size in blocks', 3, 'number', 1, 12), 'Allocate blocks', f => perform('FILE_CREATE', { file: String(f.get('file')), value: Number(f.get('size')) }));
+    return;
+} if (k === 'readfile' || k === 'deletefile') {
+    perform(k === 'readfile' ? 'FILE_READ' : 'FILE_DELETE', { file: id });
+    return;
+} if (k === 'device') {
+    perform('IO_REQUEST', { device: id });
+    return;
+} if (k === 'boot') {
+    if (s.ext.power === 'ON') {
+        dialog('Restart virtual computer', '<p>Terminate active processes, release RAM and locks, and run the boot sequence. Virtual files are retained.</p>', 'Restart', () => { save(); s = (0, engine_1.dispatch)(s, 'SHUTDOWN'); perform('BOOT'); });
+    }
+    else
+        perform('BOOT');
+    return;
+} const map = { start: 'START_PROCESS', multi: 'RUN_MULTIPLE', heavy: 'HEAVY_CPU', switch: 'CONTEXT_SWITCH', pressure: 'MEMORY_PRESSURE', fault: 'PAGE_FAULT', deadlock: 'CREATE_DEADLOCK', resolve: 'RESOLVE_DEADLOCK', syscall: 'SYSTEM_CALL', io: 'IO_REQUEST', irq: 'HARDWARE_INTERRUPT', shutdown: 'SHUTDOWN', suspend: 'SUSPEND_PROCESS', resume: 'RESUME_PROCESS', kill: 'TERMINATE_PROCESS', fork: 'FORK_PROCESS', race: 'SYNC_DEMO', mutex: 'SYNC_DEMO' }; if (map[k]) {
+    const p = {};
+    if (['suspend', 'resume', 'kill', 'fork', 'resolve'].includes(k) && selected !== null)
+        p.pid = selected;
+    if (['io', 'fault', 'syscall'].includes(k) && selected !== null && ['RUNNING', 'READY'].includes(proc()?.pcb.state ?? ''))
+        p.pid = selected;
+    if (k === 'switch' && focus.kind === 'core')
+        p.value = Number(focus.id);
+    if (k === 'race' || k === 'mutex')
+        p.locked = k === 'mutex';
+    if (k === 'deadlock')
+        view = 'resources';
+    if (k === 'pressure' || k === 'fault')
+        view = 'memory';
+    perform(map[k], p);
+} }
+$('app').addEventListener('click', e => { const target = e.target.closest('[data-do]'); if (target) {
+    e.preventDefault();
+    doAction(target.dataset.do);
+} });
+$('app').addEventListener('change', e => { const el = e.target; const id = el.id, v = el.value; if (id === 'speed') {
+    speed = Number(v);
+    scheduleTimer();
+    return;
+} const actions = { algorithm: ['SET_ALGORITHM', { algorithm: v }], corecount: ['SET_CORES', { cores: Number(v) }], quantum: ['SET_QUANTUM', { quantum: Number(v) }], overhead: ['SET_CTX_OVERHEAD', { value: Number(v) }], aging: ['SET_AGING', { value: Number(v) }], policy: ['SET_PAGE_POLICY', { policy: v }] }; if (actions[id]) {
+    perform(...actions[id], false);
+    return;
+} if (id === 'labpolicy')
+    labInput.policy = v;
+else if (id in labInput)
+    labInput[id] = ['frames', 'head', 'segment', 'offset'].includes(id) ? Number(v) : v; });
+$('app').addEventListener('input', e => { const el = e.target; if (el.id in labInput)
+    labInput[el.id] = ['frames', 'head', 'segment', 'offset'].includes(el.id) ? Number(el.value) : el.value; });
+window.addEventListener('keydown', e => { const el = e.target; if (['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(el.tagName) || $('dialog').open)
+    return; if ((e.key === 'Enter' || e.key === ' ') && el.dataset?.do) {
+    e.preventDefault();
+    doAction(el.dataset.do);
+    return;
+} const key = { ' ': 'run', 's': 'step', 'n': 'start', 'r': 'reset' }; if (key[e.key.toLowerCase()]) {
+    e.preventDefault();
+    doAction(key[e.key.toLowerCase()]);
+} });
+computeLab();
+shell();
+scheduleTimer();
+
+}},cache={};function load(id){if(cache[id])return cache[id].exports;const module={exports:{}};cache[id]=module;const base=id.split('/').slice(0,-1);function req(path){const parts=base.slice();for(const p of path.split('/')){if(p==='..')parts.pop();else if(p!=='.')parts.push(p);}let target=parts.join('/');if(!modules[target])target=modules[target+'.js']?target+'.js':target+'/index.js';return load(target);}if(!modules[id])throw Error('Missing module '+id);modules[id](req,module,module.exports);return module.exports;}load('web/main.js');})();</script></body></html>
