@@ -16,6 +16,8 @@ Start a process, overload the CPU, trigger a page fault or create a deadlock. Wa
 
 No login, backend, API keys or runtime dependencies are required. Everything runs inside your browser.
 
+VISIT -- https://kernel-pulse-omega.vercel.app/
+
 ## Features
 
 | Lab | What you can explore |
