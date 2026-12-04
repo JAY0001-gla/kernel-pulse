@@ -6,6 +6,12 @@
 
 ![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-8b5cf6) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Browser based](https://img.shields.io/badge/browser--based-06b6d4) ![Tests](https://img.shields.io/badge/release%20tests-70%2F70-success)
 
+## Creator
+
+Kernel Pulse is an educational operating system simulator created by **[Jay Sharma](https://github.com/JAY0001-gla)** using AI-assisted development.
+
+[Live interactive simulator](https://kernel-pulse-omega.vercel.app/) · [GitHub profile](https://github.com/JAY0001-gla) · [Project repository](https://github.com/JAY0001-gla/kernel-pulse)
+
 ## About
 
 Operating systems are often taught through static diagrams, formulas and textbooks. KERNEL PULSE takes a different approach: a living, interactive dashboard that makes the invisible operations inside a computer observable.
